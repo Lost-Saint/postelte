@@ -5,6 +5,7 @@
 ```svelte title="Template"
 <script lang="ts">
 	import {
+		Body,
 		Button,
 		Container,
 		Head,
@@ -81,7 +82,8 @@
 		textDecoration: 'none',
 		textAlign: 'center' as const,
 		display: 'block',
-		width: '100%'
+		width: '100%',
+		padding: '19px 0',
 	};
 
 	const link = {
@@ -112,8 +114,8 @@
 
 <Html>
 	<Head />
-	<Preview preview={previewText} />
-	<Section style={main}>
+	<Body style={main}>
+		<Preview preview={previewText} />
 		<Container style={container}>
 			<Img src={`${baseUrl}/airbnb-logo.png`} width="96" height="30" alt="Airbnb" />
 			<Section>
@@ -130,7 +132,7 @@
 				using your Airbnb message thread.
 			</Text>
 			<Section style={{ padding: '16px 0 20px' }}>
-				<Button pY={19} style={button} href="https://airbnb.com/">Send My Feedback</Button>
+				<Button style={button} href="https://airbnb.com/">Send My Feedback</Button>
 			</Section>
 			<Hr style={hr} />
 			<Text style={{ ...paragraph, fontWeight: '700' }}>Common questions</Text>
@@ -151,7 +153,7 @@
 			<Text style={footer}>Airbnb, Inc., 888 Brannan St, San Francisco, CA 94103</Text>
 			<Link href="https://airbnb.com" style={reportLink}>Report unsafe behavior</Link>
 		</Container>
-	</Section>
+	</Body>
 </Html>
 ```
 

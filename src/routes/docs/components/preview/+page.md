@@ -8,10 +8,13 @@ A preview text that will be displayed in the inbox of the recipient.
 
 ```svelte
 <script>
-	import { Preview } from 'svelte-email';
+	import { Body, Preview } from 'svelte-email';
 </script>
 
-<Preview preview="Welcome to svelte-email" />
+<Body>
+	<Preview preview="Welcome to svelte-email" />
+	<!-- ... -->
+</Body>
 ```
 
 ## Props
@@ -22,4 +25,5 @@ A preview text that will be displayed in the inbox of the recipient.
 
 | Name                 | Type     | Required | Default | Description      |
 | -------------------- | -------- | -------- | ------- | ---------------- |
-| <Chip>preview</Chip> | `string` | `true`   |         | The preview text |
+| <Chip>preview</Chip> | `string` | `true`   |         | The preview text, up to 200 characters |
+| <Chip>useTitleTag</Chip> | `boolean` | `false` | `true` | Also use the text as the title of the email |

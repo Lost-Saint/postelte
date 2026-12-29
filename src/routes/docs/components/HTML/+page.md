@@ -6,11 +6,14 @@ A Svelte html component to wrap emails.
 
 ```svelte
 <script>
-	import { Html } from 'svelte-email';
+	import { Body, Head, Html } from 'svelte-email';
 </script>
 
 <Html lang="en">
-	<!-- ... -->
+	<Head />
+	<Body>
+		<!-- ... -->
+	</Body>
 </Html>
 ```
 
@@ -23,3 +26,4 @@ A Svelte html component to wrap emails.
 | Name              | Type     | Description                |
 | ----------------- | -------- | -------------------------- |
 | <Chip>lang</Chip> | `string` | The language of the email. |
+| <Chip>dir</Chip> | `string` | The text direction, `ltr` unless you set it. |

@@ -1,63 +1,68 @@
 <script lang="ts">
     import type { HTMLAnchorAttributes } from 'svelte/elements'
+    import { pxToPt, resolveSides, toPx } from '../box.js'
     import type { WithStyle } from '../types.js'
-    import { pxToPt, styleToString } from '../utils.js'
+    import { styleToString } from '../utils.js'
 
-    type Props = WithStyle<HTMLAnchorAttributes> & {
-        href: string
-        pX?: number
-        pY?: number
-    }
+    type Props = WithStyle<HTMLAnchorAttributes> & { href: string }
 
-    let {
-        href = '',
-        target = '_blank',
-        pX = 0,
-        pY = 0,
-        style = {},
-        class: className,
-        children,
-        ...rest
-    }: Props = $props()
+    let { href, target = '_blank', style = {}, children, ...rest }: Props = $props()
 
-    const textRaise = $derived(pxToPt((pY * 2).toString()))
+    // A padding that only the email client can resolve, such as `calc()`, stays as it was written.
+    const padding = $derived.by(() => {
+        const { top, right, bottom, left } = resolveSides(style, 'padding')
+        return { top: toPx(top), right: toPx(right), bottom: toPx(bottom), left: toPx(left) }
+    })
+
+    const px = (length: number | undefined) => length === undefined ? undefined : `${length}px`
 
     const buttonStyle = $derived({
-        ...style,
-        pX,
-        pY,
         lineHeight: '100%',
         textDecoration: 'none',
         display: 'inline-block',
         maxWidth: '100%',
-        padding: `${pY}px ${pX}px`,
+        msoPaddingAlt: '0px',
+        ...style,
+        paddingTop: px(padding.top),
+        paddingRight: px(padding.right),
+        paddingBottom: px(padding.bottom),
+        paddingLeft: px(padding.left),
     })
 
-    const buttonTextStyle = $derived({
-        ...style,
-        pX,
-        pY,
+    const textStyle = $derived({
         maxWidth: '100%',
         display: 'inline-block',
         lineHeight: '120%',
-        textDecoration: 'none',
-        textTransform: 'none',
         msoPaddingAlt: '0px',
-        msoTextRaise: pxToPt(pY.toString()),
+        msoTextRaise: `${pxToPt(padding.bottom ?? 0)}px`,
     })
+
+    /**
+     * Outlook ignores the padding of links, so hair spaces stand in for it. One is about 1px wide,
+     * and `mso-font-width` stretches it by at most 500%, so a wider padding takes more spaces.
+     */
+    const outlookSpace = (width: number, extraStyle = '', end = '') => {
+        const count = Math.ceil(width / 10)
+        const stretch = count === 0 ? 0 : (width / count / 2) * 100
+        return `<!--[if mso]><i style="mso-font-width:${stretch}%;${extraStyle}" hidden>${
+            '&#8202;'.repeat(count)
+        }${end}</i><![endif]-->`
+    }
+
+    const textRaise = $derived(pxToPt((padding.top ?? 0) + (padding.bottom ?? 0)))
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- links in an email are absolute -->
-<a {...rest} {href} {target} style={styleToString(buttonStyle)} class={className}>
+<a {...rest} {href} {target} style={styleToString(buttonStyle)}>
     <span>
         <!-- eslint-disable-next-line svelte/no-at-html-tags -- Outlook conditional comment, which Svelte would drop from the markup -->
-        {@html `<!--[if mso]><i style="letter-spacing: ${pX}px;mso-font-width:-100%;mso-text-raise:${textRaise}" hidden>&nbsp;</i><![endif]-->`}
+        {@html outlookSpace(padding.left ?? 0, `mso-text-raise:${textRaise}px;`)}
     </span>
-    <span style={styleToString(buttonTextStyle)}>
+    <span style={styleToString(textStyle)}>
         {@render children?.()}
     </span>
     <span>
         <!-- eslint-disable-next-line svelte/no-at-html-tags -- Outlook conditional comment, which Svelte would drop from the markup -->
-        {@html `<!--[if mso]><i style="letter-spacing: ${pX}px;mso-font-width:-100%" hidden>&nbsp;</i><![endif]-->`}
+        {@html outlookSpace(padding.right ?? 0, '', '&#8203;')}
     </span>
 </a>

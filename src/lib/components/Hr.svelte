@@ -3,8 +3,7 @@
     import type { WithStyle } from '../types.js'
     import { styleToString } from '../utils.js'
 
-    let { style = {}, class: className, ...rest }: WithStyle<HTMLAttributes<HTMLHRElement>> =
-        $props()
+    let { style = {}, ...rest }: WithStyle<HTMLAttributes<HTMLHRElement>> = $props()
 
     const hrStyle = $derived({
         width: '100%',
@@ -14,4 +13,4 @@
     })
 </script>
 
-<hr style={styleToString(hrStyle)} {...rest} class={className} />
+<hr {...rest} style={styleToString(hrStyle)} />

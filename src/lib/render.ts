@@ -21,32 +21,44 @@ export const render = <Props extends Record<string, unknown>>(
 ): string => {
     // `RenderInput` has already matched the props to the template. Svelte's own overloads
     // cannot follow that through a generic, so the pair is widened here.
-    const { body } = renderComponent(template as Component, { props: props ?? {} })
-    const markup = removeHydrationCode(body)
+    const { head, body } = renderComponent(template as Component, { props: props ?? {} })
 
     if (options?.plainText) {
-        return renderAsPlainText(markup)
+        return renderAsPlainText(removeHydrationCode(body))
     }
-    const document = `${doctype}${markup}`
+    const document = `${doctype}${addToHead(removeHydrationCode(body), removeHydrationCode(head))}`
     return options?.pretty ? pretty(document) : document
+}
+
+/** Puts what the template rendered with `<svelte:head>` in the head of the email, adding one if it has none. */
+const addToHead = (markup: string, head: string) => {
+    if (!head) return markup
+    if (markup.includes('</head>')) return markup.replace('</head>', () => `${head}</head>`)
+    return markup.replace(/<html\b[^>]*>|^/, (start) => `${start}<head>${head}</head>`)
 }
 
 /**
  * Svelte marks server-rendered HTML so that a browser can hydrate it: comments such as
  * `<!--[-->` and `<!---->`, and inline handlers on images. An email is never hydrated.
+ * During development it also adds a script that logs invalid nesting.
  * Outlook's `<!--[if mso]>` comments do not match and stay.
  */
 const removeHydrationCode = (markup: string) =>
     markup
         .replace(/<!--(?:\[[!?]?-?\d*|\]|\$?\w*)-->/g, '')
+        .replace(/<script>console\.error\("node_invalid_placement_ssr:.*?<\/script>/g, '')
         .replace(/ on(?:load|error)="this\.__e=event"/g, '')
 
-const renderAsPlainText = (markup: string) => {
-    // Svelte trims the whitespace between cells, which would join their text together.
-    return convert(markup.replaceAll('</td>', '</td> '), {
+const renderAsPlainText = (markup: string) =>
+    convert(markup, {
         selectors: [
             { selector: 'img', format: 'skip' },
             { selector: '#__svelte-email-preview', format: 'skip' },
+            // Without this, the text of neighbouring columns runs together on one line.
+            ...['td', 'th'].map((selector) => ({
+                selector,
+                format: 'block',
+                options: { leadingLineBreaks: 1, trailingLineBreaks: 1 },
+            })),
         ],
     })
-}

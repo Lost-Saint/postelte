@@ -6,7 +6,7 @@ Create a new email template in the `src/$lib/emails` directory:
 
 ```svelte title="src/$lib/emails/welcome.svelte"
 <script lang="ts">
-	import { Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from 'svelte-email';
+	import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from 'svelte-email';
 
 	let { firstName = 'John' } = $props();
 
@@ -44,7 +44,8 @@ Create a new email template in the `src/$lib/emails` directory:
 		fontSize: '16px',
 		textDecoration: 'none',
 		textAlign: 'center' as const,
-		display: 'block'
+		display: 'block',
+		padding: '12px'
 	};
 
 	const hr = {
@@ -61,8 +62,8 @@ Create a new email template in the `src/$lib/emails` directory:
 
 <Html lang="en">
 	<Head />
-	<Preview preview="Welcome to svelte-email" />
-	<Section style={main}>
+	<Body style={main}>
+		<Preview preview="Welcome to svelte-email" />
 		<Container style={container}>
 			<Img
 				src="https://svelte.dev/svelte-logo-horizontal.svg"
@@ -74,7 +75,7 @@ Create a new email template in the `src/$lib/emails` directory:
 			<Text style={paragraph}>{firstName}, welcome to svelte-email</Text>
 			<Text style={paragraph}>A Svelte component library for building responsive emails</Text>
 			<Section style={btnContainer}>
-				<Button pX={12} pY={12} style={button} href="https://github.com/carstenlebek/svelte-email">
+				<Button style={button} href="https://github.com/carstenlebek/svelte-email">
 					View on GitHub
 				</Button>
 			</Section>
@@ -82,7 +83,7 @@ Create a new email template in the `src/$lib/emails` directory:
 			<Hr style={hr} />
 			<Text style={footer}>Carsten Lebek</Text>
 		</Container>
-	</Section>
+	</Body>
 </Html>
 ```
 

@@ -1,7 +1,6 @@
 <script lang="ts">
-    import { resolve } from '$app/paths'
     import { page } from '$app/state'
-    import { sections } from './navigation.js'
+    import { docsHref, sections } from './navigation.js'
 </script>
 
 <nav aria-label="Docs">
@@ -11,7 +10,7 @@
             {#each section.links as link (link.path)}
                 <li>
                     <a
-                        href={resolve(link.path)}
+                        href={docsHref(link.path)}
                         aria-current={page.route.id === link.path ? 'page' : undefined}
                     >{link.title}</a>
                 </li>

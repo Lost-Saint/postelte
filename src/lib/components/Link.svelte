@@ -5,8 +5,7 @@
 
     type Props = WithStyle<HTMLAnchorAttributes> & { href: string }
 
-    let { href = '', target = '_blank', style = {}, class: className, children, ...rest }: Props =
-        $props()
+    let { href, target = '_blank', style = {}, children, ...rest }: Props = $props()
 
     const linkStyle = $derived({
         color: '#067df7',
@@ -16,6 +15,6 @@
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- links in an email are absolute -->
-<a {...rest} {href} {target} style={styleToString(linkStyle)} class={className}>
+<a {...rest} {href} {target} style={styleToString(linkStyle)}>
     {@render children?.()}
 </a>

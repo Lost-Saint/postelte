@@ -9,7 +9,7 @@ A link that is styled to look like a button.
 	import { Button } from 'svelte-email';
 </script>
 
-<Button href="https://example.com" style={{ color: '#61dafb' }}>
+<Button href="https://example.com" style={{ color: '#61dafb', padding: '12px 20px' }}>
 	Click me
 </Button>
 ```
@@ -23,5 +23,5 @@ A link that is styled to look like a button.
 | Name                | Type     | Required | Default  | Description                       |
 | ------------------- | -------- | -------- | -------- | --------------------------------- |
 | <Chip>href</Chip>   | `string` | `true`   |          | The URL to link to                |
-| <Chip>style</Chip>  | `object` | `false`  |          | The CSS styles for the link       |
+| <Chip>style</Chip>  | `object` | `false`  |          | The CSS styles for the link. The padding also works in Outlook |
 | <Chip>target</Chip> | `string` | `false`  | `_blank` | The target attribute for the link |

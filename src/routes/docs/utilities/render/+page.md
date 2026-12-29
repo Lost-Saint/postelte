@@ -6,17 +6,20 @@ Transform Svelte components into HTML email templates.
 
 ```svelte title="src/$lib/emails/Hello.svelte"
 <script>
-	import { Button, Hr, Html, Text } from 'svelte-email';
+	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
 
 	let { name = 'World' } = $props();
 </script>
 
 <Html lang="en">
-	<Text>
-		Hello, {name}!
-	</Text>
-	<Hr />
-	<Button href="https://svelte.dev">Visit Svelte</Button>
+	<Head />
+	<Body>
+		<Text>
+			Hello, {name}!
+		</Text>
+		<Hr />
+		<Button href="https://svelte.dev">Visit Svelte</Button>
+	</Body>
 </Html>
 ```
 
@@ -45,33 +48,23 @@ This will return the following HTML:
 
 ```html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html id="__svelte-email" lang="en">
-	<head></head>
-	<body>
-		<p style="font-size:14px;line-height:24px;margin:16px 0;">Hello, World!</p>
-		<hr style="width:100%;border:none;border-top:1px solid #eaeaea;" />
-		<a
-			href="https://svelte.dev"
-			target="_blank"
-			style="p-x:0;p-y:0;line-height:100%;text-decoration:none;display:inline-block;max-width:100%;padding:0px 0px;"
-		>
-			<span>
-				<!-- HTML_TAG_START --><!--[if mso
-					]><i style="letter-spacing: 0px;mso-font-width:-100%;mso-text-raise:0" hidden>&nbsp;</i><!
-				[endif]--><!-- HTML_TAG_END -->
-			</span>
-			<span
-				style="p-x:0;p-y:0;max-width:100%;display:inline-block;line-height:120%;text-decoration:none;text-transform:none;mso-padding-alt:0px;mso-text-raise:0;"
-			>
-				Visit Svelte
-			</span>
-			<span>
-				<!-- HTML_TAG_START --><!--[if mso
-					]><i style="letter-spacing: 0px;mso-font-width:-100%" hidden>&nbsp;</i><!
-				[endif]--><!-- HTML_TAG_END -->
-			</span>
-		</a>
-	</body>
+<html id="__svelte-email" dir="ltr" lang="en">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="x-apple-disable-message-reformatting" />
+  </head>
+  <body dir="ltr" lang="en">
+    <table align="center" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+      <tbody>
+        <tr>
+          <td dir="ltr" lang="en">
+            <p style="font-size:14px;line-height:24px;margin-top:16px;margin-bottom:16px;">Hello, World!</p>
+            <hr style="width:100%;border:none;border-top:1px solid #eaeaea;" /> <a href="https://svelte.dev" target="_blank" style="line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px;"><span><!--[if mso]><i style="mso-font-width:0%;mso-text-raise:0px;" hidden></i><![endif]--></span> <span style="max-width:100%;display:inline-block;line-height:120%;mso-padding-alt:0px;mso-text-raise:0px;">Visit Svelte</span> <span><!--[if mso]><i style="mso-font-width:0%;" hidden>&#8203;</i><![endif]--></span></a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
 </html>
 ```
 

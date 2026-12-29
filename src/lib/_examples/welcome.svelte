@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from '#lib'
+    import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from '#lib'
 
     let { firstName = 'John' } = $props()
 
@@ -38,6 +38,7 @@
         textDecoration: 'none',
         textAlign: 'center' as const,
         display: 'block',
+        padding: '12px',
     }
 
     const hr = {
@@ -54,8 +55,8 @@
 
 <Html lang="en">
     <Head />
-    <Preview preview="Welcome to svelte-email" />
-    <Section style={main}>
+    <Body style={main}>
+        <Preview preview="Welcome to svelte-email" />
         <Container style={container}>
             <Img
                 src="https://svelte.dev/svelte-logo-horizontal.svg"
@@ -70,8 +71,6 @@
             </Text>
             <Section style={btnContainer}>
                 <Button
-                    pX={12}
-                    pY={12}
                     style={button}
                     href="https://github.com/carstenlebek/svelte-email"
                 >
@@ -84,5 +83,5 @@
                 Carsten Lebek
             </Text>
         </Container>
-    </Section>
+    </Body>
 </Html>

@@ -1,20 +1,20 @@
 # Column
 
-Display a column that separates content areas vertically in your email.
+A column of a [Row](/docs/components/row).
 
 ## Usage
 
 ```svelte
 <script>
-	import { Column, Section } from 'svelte-email';
+	import { Column, Row } from 'svelte-email';
 </script>
 
-<Section>
+<Row>
 	<Column>
 		<!-- content -->
 	</Column>
-	<Column>
+	<Column align="right">
 		<!-- content -->
 	</Column>
-</Section>
+</Row>
 ```

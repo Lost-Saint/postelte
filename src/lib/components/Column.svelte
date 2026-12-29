@@ -3,16 +3,9 @@
     import type { WithStyle } from '../types.js'
     import { styleToString } from '../utils.js'
 
-    let { style = {}, class: className, children, ...rest }: WithStyle<HTMLTdAttributes> = $props()
-
-    const columnStyle = $derived({
-        display: 'inline-flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        ...style,
-    })
+    let { style = {}, children, ...rest }: WithStyle<HTMLTdAttributes> = $props()
 </script>
 
-<td style={styleToString(columnStyle)} role="presentation" {...rest} class={className}>
+<td {...rest} style={styleToString(style) || undefined}>
     {@render children?.()}
 </td>

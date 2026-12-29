@@ -5,6 +5,7 @@
 ```svelte title="Template"
 <script lang="ts">
 	import {
+		Body,
 		Column,
 		Container,
 		Head,
@@ -13,6 +14,7 @@
 		Img,
 		Link,
 		Preview,
+		Row,
 		Section,
 		Text
 	} from '$lib';
@@ -237,10 +239,10 @@
 
 <Html>
 	<Head />
-	<Preview preview="Apple Receipt" />
-	<Section style={main}>
+	<Body style={main}>
+		<Preview preview="Apple Receipt" />
 		<Container style={container}>
-			<Section>
+			<Row>
 				<Column>
 					<Img src={`${baseUrl}/apple-logo.png`} width="42" height="42" alt="Apple Logo" />
 				</Column>
@@ -248,7 +250,7 @@
 				<Column align="right" style={tableCell}>
 					<Text style={heading}>Receipt</Text>
 				</Column>
-			</Section>
+			</Row>
 			<Section>
 				<Text style={cupomText}>
 					Save 3% on all your Apple purchases with Apple Card.
@@ -305,12 +307,12 @@
 				</tbody>
 			</table>
 
-			<Section style={productTitleTable}>
+			<Row style={productTitleTable}>
 				<Column>
 					<Text style={productsTitle}>App Store</Text>
 				</Column>
-			</Section>
-			<Section>
+			</Row>
+			<Row>
 				<Column>
 					<Img
 						src={`${baseUrl}/apple-hbo-max-icon.jpeg`}
@@ -352,9 +354,9 @@
 				<Column style={productPriceWrapper} align="right">
 					<span style={styleToString(productPrice)}>$14.99</span>
 				</Column>
-			</Section>
+			</Row>
 			<Hr style={productPriceLine} />
-			<Section align="right">
+			<Row align="right">
 				<Column style={tableCell} align="right">
 					<Text style={productPriceTotal}>TOTAL</Text>
 				</Column>
@@ -362,19 +364,19 @@
 				<Column style={productPriceLargeWrapper}>
 					<Text style={productPriceLarge}>$14.99</Text>
 				</Column>
-			</Section>
+			</Row>
 			<Hr style={productPriceLineBottom} />
-			<Section>
+			<Row>
 				<Column align="center" style={block}>
 					<Img src={`${baseUrl}/apple-card-icon.png`} width="60" height="17" alt="Apple Card" />
 				</Column>
-			</Section>
-			<Section>
+			</Row>
+			<Row>
 				<Column align="center" style={ctaTitle}>
 					<Text style={ctaText}>Save 3% on all your Apple purchases.</Text>
 				</Column>
-			</Section>
-			<Section>
+			</Row>
+			<Row>
 				<Column align="center" style={walletWrapper}>
 					<Link
 						href="https://wallet.apple.com/apple-card/setup/feature/ccs?referrer=cid%3Dapy-120-100003"
@@ -390,7 +392,7 @@
 						<span style={styleToString(walletLinkText)}>Apply and use in minutes</span>
 					</Link>
 				</Column>
-			</Section>
+			</Row>
 			<Hr style={walletBottomLine} />
 			<Text style={footerText}>
 				1. 3% savings is earned as Daily Cash and is transferred to your Apple Cash card when
@@ -452,11 +454,11 @@
 				</Link>
 			</Text>
 
-			<Section>
+			<Row>
 				<Column align="center" style={footerIcon}>
 					<Img src={`${baseUrl}/apple-logo.png`} width="26" height="26" alt="Apple Card" />
 				</Column>
-			</Section>
+			</Row>
 
 			<Text style={footerLinksWrapper}>
 				<Link href="https://buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/accountSummary?mt=8">
@@ -475,7 +477,7 @@
 				<Link href="https://www.apple.com/legal/">All rights reserved</Link>
 			</Text>
 		</Container>
-	</Section>
+	</Body>
 </Html>
 ```
 

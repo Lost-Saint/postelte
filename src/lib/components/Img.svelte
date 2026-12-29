@@ -3,15 +3,9 @@
     import type { WithStyle } from '../types.js'
     import { styleToString } from '../utils.js'
 
-    type Props = WithStyle<HTMLImgAttributes> & {
-        alt: string
-        src: string
-        width: string
-        height: string
-    }
+    type Props = WithStyle<HTMLImgAttributes> & { alt: string; src: string }
 
-    let { alt = '', src = '', width = '0', height = '0', style = {}, class: className, ...rest }:
-        Props = $props()
+    let { alt, src, style = {}, ...rest }: Props = $props()
 
     const imgStyle = $derived({
         display: 'block',
@@ -22,4 +16,4 @@
     })
 </script>
 
-<img {alt} {src} {width} {height} style={styleToString(imgStyle)} {...rest} class={className} />
+<img {...rest} {alt} {src} style={styleToString(imgStyle)} />

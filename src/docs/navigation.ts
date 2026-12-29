@@ -1,7 +1,14 @@
+import { resolve } from '$app/paths'
 import type { RouteId } from '$app/types'
 
 /** A docs page. SvelteKit generates `RouteId` from the routes, so a link to a missing page does not compile. */
 export type DocsPath = Extract<RouteId, `/docs/${string}`>
+
+/**
+ * The address of a docs page. `resolve` takes one argument list per route, and TypeScript cannot match a
+ * union against more than 25 of those. No docs route has parameters, so one of them can stand in for all.
+ */
+export const docsHref = (path: DocsPath) => resolve(path as '/docs/overview/svelte-email')
 
 export interface DocsLink {
     title: string
@@ -33,6 +40,7 @@ export const sections: readonly DocsSection[] = [
             { title: 'Head', path: '/docs/components/head' },
             { title: 'Button', path: '/docs/components/button' },
             { title: 'Container', path: '/docs/components/container' },
+            { title: 'Row', path: '/docs/components/row' },
             { title: 'Column', path: '/docs/components/column' },
             { title: 'Section', path: '/docs/components/section' },
             { title: 'Heading', path: '/docs/components/heading' },
@@ -41,6 +49,8 @@ export const sections: readonly DocsSection[] = [
             { title: 'Link', path: '/docs/components/link' },
             { title: 'Preview', path: '/docs/components/preview' },
             { title: 'Text', path: '/docs/components/text' },
+            { title: 'Code Inline', path: '/docs/components/code-inline' },
+            { title: 'Font', path: '/docs/components/font' },
         ],
     },
     {

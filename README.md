@@ -33,17 +33,20 @@ pnpm install svelte-email
 
 ```html
 <script>
-	import { Button, Hr, Html, Text } from 'svelte-email';
+	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
 
 	let { name = 'World' } = $props();
 </script>
 
 <Html lang="en">
-	<Text>
-		Hello, {name}!
-	</Text>
-	<Hr />
-	<Button href="https://svelte.dev">Visit Svelte</Button>
+	<Head />
+	<Body>
+		<Text>
+			Hello, {name}!
+		</Text>
+		<Hr />
+		<Button href="https://svelte.dev">Visit Svelte</Button>
+	</Body>
 </Html>
 ```
 
@@ -104,8 +107,11 @@ A set of standard components to help you build amazing emails without having to 
 - [Container](https://svelte-email.vercel.app/docs/components/container)
 - [Preview](https://svelte-email.vercel.app/docs/components/preview)
 - [Body](https://svelte-email.vercel.app/docs/components/body)
+- [Row](https://svelte-email.vercel.app/docs/components/row)
 - [Column](https://svelte-email.vercel.app/docs/components/column)
 - [Section](https://svelte-email.vercel.app/docs/components/section)
+- [Font](https://svelte-email.vercel.app/docs/components/font)
+- [Code Inline](https://svelte-email.vercel.app/docs/components/code-inline)
 
 # Integrations
 
@@ -124,3 +130,5 @@ Emails built with React Email can be converted into HTML and sent using any emai
 
 - Bu Kinoshita ([@bukinoshita](https://twitter.com/bukinoshita))
 - Zeno Rocha ([@zenorocha](https://twitter.com/zenorocha))
+
+Parts of this library are ported from react-email. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

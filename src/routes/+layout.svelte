@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { findPage } from '#docs/navigation.js'
+    import { docsHref, findPage } from '#docs/navigation.js'
     import Sidebar from '#docs/Sidebar.svelte'
     import ThemeToggle from '#docs/ThemeToggle.svelte'
     import { afterNavigate } from '$app/navigation'
@@ -83,10 +83,11 @@
         {#if position}
             <nav class="pager" aria-label="Previous and next page">
                 {#if position.previous}
-                    <a href={resolve(position.previous.path)}>← {position.previous.title}</a>
+                    <a href={docsHref(position.previous.path)}>← {position.previous.title}</a>
                 {/if}
                 {#if position.next}
-                    <a class="next" href={resolve(position.next.path)}>{position.next.title} →</a>
+                    <a class="next" href={docsHref(position.next.path)}>{position.next.title}
+                        →</a>
                 {/if}
             </nav>
         {/if}

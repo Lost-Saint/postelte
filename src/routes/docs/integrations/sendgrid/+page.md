@@ -18,17 +18,20 @@ Start by building your email template in a `.svelte` file. For example, let's cr
 
 ```svelte title="src/$lib/emails/Hello.svelte"
 <script>
-	import { Button, Hr, Html, Text } from 'svelte-email';
+	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
 
 	let { name = 'World' } = $props();
 </script>
 
 <Html lang="en">
-	<Text>
-		Hello, {name}!
-	</Text>
-	<Hr />
-	<Button href="https://svelte.dev">Visit Svelte</Button>
+	<Head />
+	<Body>
+		<Text>
+			Hello, {name}!
+		</Text>
+		<Hr />
+		<Button href="https://svelte.dev">Visit Svelte</Button>
+	</Body>
 </Html>
 ```
 
