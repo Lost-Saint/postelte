@@ -1,12 +1,9 @@
 <script lang="ts">
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLHtmlElement>, 'style'> {
-		lang?: string;
-	}
+    import type { HTMLHtmlAttributes } from 'svelte/elements'
 
-	export let lang = 'en';
+    let { lang = 'en', children, ...rest }: HTMLHtmlAttributes = $props()
 </script>
 
-<html {...$$restProps} id="__svelte-email" {lang}>
-	<slot />
+<html {...rest} id="__svelte-email" {lang}>
+    {@render children?.()}
 </html>

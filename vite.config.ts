@@ -1,10 +1,22 @@
-import { sveltekit } from '@sveltejs/kit/vite';
-import icons from 'unplugin-icons/vite';
-import kitDocs from '@svelteness/kit-docs/node';
+import { code_blocks } from '@mdsvex/plugin-code-blocks'
+import adapter from '@sveltejs/adapter-auto'
+import { sveltekit } from '@sveltejs/kit/vite'
+import { mdsvex } from 'mdsvex'
+import icons from 'unplugin-icons/vite'
+import { defineConfig } from 'vite'
 
-/** @type {import('vite').UserConfig} */
-const config = {
-	plugins: [icons({ compiler: 'svelte' }), kitDocs(), sveltekit()]
-};
-
-export default config;
+export default defineConfig({
+    plugins: [
+        icons({ compiler: 'svelte' }),
+        mdsvex({ extensions: ['.md'], heading_ids: true, plugins: [code_blocks()] }),
+        sveltekit({
+            extensions: ['.svelte', '.md'],
+            compilerOptions: {
+                // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+                runes: ({ filename }) =>
+                    filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
+            },
+            adapter: adapter(),
+        }),
+    ],
+})

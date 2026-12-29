@@ -1,27 +1,20 @@
 <script lang="ts">
-	import type {
-		StandardLonghandProperties,
-		StandardProperties,
-		StandardShorthandProperties
-	} from 'csstype';
-	import { styleToString } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLParagraphElement>, 'style'> {
-		style?: StandardLonghandProperties & StandardShorthandProperties & StandardProperties;
-	}
+    import type { HTMLAttributes } from 'svelte/elements'
+    import type { WithStyle } from '../types.js'
+    import { styleToString } from '../utils.js'
 
-	export let style: $$Props['style'] = {};
-	let className: string | undefined = undefined;
-	export { className as class };
+    let { style = {}, class: className, children, ...rest }: WithStyle<
+        HTMLAttributes<HTMLParagraphElement>
+    > = $props()
 
-	const styleDefault = {
-		fontSize: '14px',
-		lineHeight: '24px',
-		margin: '16px 0',
-		...style
-	};
+    const textStyle = $derived({
+        fontSize: '14px',
+        lineHeight: '24px',
+        margin: '16px 0',
+        ...style,
+    })
 </script>
 
-<p style={styleToString(styleDefault)} {...$$restProps} class={className}>
-	<slot />
+<p style={styleToString(textStyle)} {...rest} class={className}>
+    {@render children?.()}
 </p>

@@ -1,44 +1,33 @@
 <script lang="ts">
-	import type {
-		StandardLonghandProperties,
-		StandardProperties,
-		StandardShorthandProperties
-	} from 'csstype';
-	import { styleToString } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLTableElement>, 'style'> {
-		style?: StandardLonghandProperties & StandardProperties & StandardShorthandProperties;
-	}
+    import type { HTMLTableAttributes } from 'svelte/elements'
+    import type { WithStyle } from '../types.js'
+    import { styleToString } from '../utils.js'
 
-	export let style: $$Props['style'] = {};
-	let className: string | undefined = undefined;
-	export { className as class };
+    let { style = {}, class: className, children, ...rest }: WithStyle<HTMLTableAttributes> =
+        $props()
 
-	const styleDefaultTable = {
-		width: '100%',
-		...style
-	};
+    const tableStyle = $derived({ width: '100%', ...style })
 
-	const styleDefaultTr = {
-		display: 'grid',
-		gridAutoColumns: 'minmax(0, 1fr)',
-		gridAutoFlow: 'column'
-	};
+    const rowStyle = {
+        display: 'grid',
+        gridAutoColumns: 'minmax(0, 1fr)',
+        gridAutoFlow: 'column',
+    }
 </script>
 
 <table
-	style={styleToString(styleDefaultTable)}
-	align="center"
-	border={0}
-	cellPadding={0}
-	cellSpacing={0}
-	role="presentation"
-	{...$$restProps}
-	class={className}
+    style={styleToString(tableStyle)}
+    align="center"
+    border={0}
+    cellpadding={0}
+    cellspacing={0}
+    role="presentation"
+    {...rest}
+    class={className}
 >
-	<tbody>
-		<tr style={styleToString(styleDefaultTr)}>
-			<slot />
-		</tr>
-	</tbody>
+    <tbody>
+        <tr style={styleToString(rowStyle)}>
+            {@render children?.()}
+        </tr>
+    </tbody>
 </table>

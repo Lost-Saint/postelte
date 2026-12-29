@@ -1,20 +1,14 @@
 <script lang="ts">
-	import type {
-		StandardLonghandProperties,
-		StandardProperties,
-		StandardShorthandProperties
-	} from 'csstype';
-	import { styleToString } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLBodyElement>, 'style'> {
-		style?: StandardLonghandProperties & StandardShorthandProperties & StandardProperties;
-	}
+    import type { HTMLAttributes } from 'svelte/elements'
+    import type { WithStyle } from '../types.js'
+    import { styleToString } from '../utils.js'
 
-	export let style = {};
-	let className: string | undefined = undefined;
-	export { className as class };
+    let { style = {}, class: className, children, ...rest }: WithStyle<
+        HTMLAttributes<HTMLBodyElement>
+    > = $props()
 </script>
 
-<body {...$$restProps} style={styleToString(style)} class={className} >
-	<slot />
+<!-- eslint-disable-next-line svelte/no-raw-special-elements -- the email needs its own body element -->
+<body {...rest} style={styleToString(style)} class={className}>
+    {@render children?.()}
 </body>

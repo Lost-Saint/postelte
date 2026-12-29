@@ -1,13 +1,13 @@
 <script>
-	import { Button, Hr, Html, Text } from '$lib';
+    import { Button, Hr, Html, Text } from '#lib'
 
-	export let name = 'World';
+    let { name = 'World' } = $props()
 </script>
 
 <Html lang="en">
-	<Text>
-		Hello, {name}!
-	</Text>
-	<Hr />
-	<Button href="https://svelte.dev">Visit Svelte</Button>
+    <Text>
+        Hello, {name}!
+    </Text>
+    <Hr />
+    <Button href="https://svelte.dev">Visit Svelte</Button>
 </Html>

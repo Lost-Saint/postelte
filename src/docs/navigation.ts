@@ -1,0 +1,86 @@
+import type { RouteId } from '$app/types'
+
+/** A docs page. SvelteKit generates `RouteId` from the routes, so a link to a missing page does not compile. */
+export type DocsPath = Extract<RouteId, `/docs/${string}`>
+
+export interface DocsLink {
+    title: string
+    path: DocsPath
+}
+
+export interface DocsSection {
+    title: string
+    links: readonly DocsLink[]
+}
+
+/** The sidebar, in reading order. */
+export const sections: readonly DocsSection[] = [
+    {
+        title: 'Overview',
+        links: [{ title: 'Svelte Email', path: '/docs/overview/svelte-email' }],
+    },
+    {
+        title: 'Getting Started',
+        links: [
+            { title: 'Installation', path: '/docs/getting-started/installation' },
+            { title: 'Usage', path: '/docs/getting-started/usage' },
+        ],
+    },
+    {
+        title: 'Components',
+        links: [
+            { title: 'HTML', path: '/docs/components/HTML' },
+            { title: 'Head', path: '/docs/components/head' },
+            { title: 'Button', path: '/docs/components/button' },
+            { title: 'Container', path: '/docs/components/container' },
+            { title: 'Column', path: '/docs/components/column' },
+            { title: 'Section', path: '/docs/components/section' },
+            { title: 'Heading', path: '/docs/components/heading' },
+            { title: 'Hr', path: '/docs/components/hr' },
+            { title: 'Image', path: '/docs/components/image' },
+            { title: 'Link', path: '/docs/components/link' },
+            { title: 'Preview', path: '/docs/components/preview' },
+            { title: 'Text', path: '/docs/components/text' },
+        ],
+    },
+    {
+        title: 'Utilities',
+        links: [{ title: 'Render', path: '/docs/utilities/render' }],
+    },
+    {
+        title: 'Integrations',
+        links: [
+            { title: 'Overview', path: '/docs/integrations/overview' },
+            { title: 'Send email using Nodemailer', path: '/docs/integrations/nodemailer' },
+            { title: 'Send email using SendGrid', path: '/docs/integrations/sendgrid' },
+            { title: 'Send email using Postmark', path: '/docs/integrations/postmark' },
+            { title: 'Send email using AWS SES', path: '/docs/integrations/aws-ses' },
+        ],
+    },
+    {
+        title: 'Examples',
+        links: [
+            { title: 'Airbnb Review Notification', path: '/docs/examples/airbnb-review' },
+            { title: 'Apple Receipt', path: '/docs/examples/apple-receipt' },
+        ],
+    },
+]
+
+const pages = sections.flatMap((section) =>
+    section.links.map((link) => ({ ...link, section: section.title }))
+)
+
+export type DocsPage = (typeof pages)[number]
+
+export interface DocsPosition {
+    current: DocsPage
+    previous: DocsPage | undefined
+    next: DocsPage | undefined
+}
+
+/** Finds the page of a route with its neighbours, or `undefined` outside the docs. */
+export const findPage = (route: RouteId | null): DocsPosition | undefined => {
+    const index = pages.findIndex((page) => page.path === route)
+    const current = pages[index]
+    return current && { current, previous: pages[index - 1], next: pages[index + 1] }
+}

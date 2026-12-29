@@ -35,7 +35,7 @@ pnpm install svelte-email
 <script>
 	import { Button, Hr, Html, Text } from 'svelte-email';
 
-	export let name = 'World';
+	let { name = 'World' } = $props();
 </script>
 
 <Html lang="en">

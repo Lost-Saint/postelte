@@ -1,9 +1,11 @@
 <script lang="ts">
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends HTMLAttributes<HTMLHeadElement> {}
+    import type { HTMLAttributes } from 'svelte/elements'
+
+    let { children, ...rest }: HTMLAttributes<HTMLHeadElement> = $props()
 </script>
 
-<head {...$$restProps}>
-	<meta httpEquiv="Content-Type" content="text/html; charset=UTF-8" />
-	<slot />
+<!-- eslint-disable-next-line svelte/no-raw-special-elements -- the email needs its own head element -->
+<head {...rest}>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    {@render children?.()}
 </head>

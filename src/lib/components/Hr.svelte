@@ -1,25 +1,17 @@
 <script lang="ts">
-	import type {
-		StandardLonghandProperties,
-		StandardProperties,
-		StandardShorthandProperties
-	} from 'csstype';
-	import { styleToString } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLHRElement>, 'style'> {
-		style?: StandardLonghandProperties & StandardProperties & StandardShorthandProperties;
-	}
+    import type { HTMLAttributes } from 'svelte/elements'
+    import type { WithStyle } from '../types.js'
+    import { styleToString } from '../utils.js'
 
-	export let style: $$Props['style'] = {};
-	let className: string | undefined = undefined;
-	export { className as class };
+    let { style = {}, class: className, ...rest }: WithStyle<HTMLAttributes<HTMLHRElement>> =
+        $props()
 
-	const styleDefault = {
-		width: '100%',
-		border: 'none',
-		borderTop: '1px solid #eaeaea',
-		...style
-	};
+    const hrStyle = $derived({
+        width: '100%',
+        border: 'none',
+        borderTop: '1px solid #eaeaea',
+        ...style,
+    })
 </script>
 
-<hr style={styleToString(styleDefault)} {...$$restProps} class={className}/>
+<hr style={styleToString(hrStyle)} {...rest} class={className} />

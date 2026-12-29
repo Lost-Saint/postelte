@@ -1,30 +1,21 @@
 <script lang="ts">
-	import type {
-		StandardLonghandProperties,
-		StandardProperties,
-		StandardShorthandProperties
-	} from 'csstype';
-	import { styleToString } from '$lib/utils';
-	import type { HTMLAttributes } from 'svelte/elements';
-	interface $$Props extends Omit<HTMLAttributes<HTMLAnchorElement>, 'style'> {
-		style?: StandardLonghandProperties & StandardShorthandProperties & StandardProperties;
-		target?: string;
-		href: string;
-	}
+    import type { HTMLAnchorAttributes } from 'svelte/elements'
+    import type { WithStyle } from '../types.js'
+    import { styleToString } from '../utils.js'
 
-	export let style: $$Props['style'] = {};
-	let className: string | undefined = undefined;
-	export { className as class };
-	export let target = '_blank';
-	export let href = '';
+    type Props = WithStyle<HTMLAnchorAttributes> & { href: string }
 
-	const styleDefault = {
-		color: '#067df7',
-		textDecoration: 'none',
-		...style
-	};
+    let { href = '', target = '_blank', style = {}, class: className, children, ...rest }: Props =
+        $props()
+
+    const linkStyle = $derived({
+        color: '#067df7',
+        textDecoration: 'none',
+        ...style,
+    })
 </script>
 
-<a {...$$restProps} {href} {target} style={styleToString(styleDefault)} class={className}>
-	<slot />
+<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- links in an email are absolute -->
+<a {...rest} {href} {target} style={styleToString(linkStyle)} class={className}>
+    {@render children?.()}
 </a>
