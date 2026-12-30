@@ -165,7 +165,8 @@ sveltekit({
 	import Chip from '#docs/Chip.svelte';
 </script>
 
-| Name                   | Type      | Description                      |
-| ---------------------- | --------- | -------------------------------- |
-| <Chip>plainText</Chip> | `boolean` | Convert the email to plain text. |
-| <Chip>pretty</Chip>    | `boolean` | Pretty print the HTML.           |
+| Name                     | Type                | Description                                      |
+| ------------------------ | ------------------- | ------------------------------------------------ |
+| <Chip>plainText</Chip>   | `boolean`           | Convert the email to plain text.                 |
+| <Chip>textOptions</Chip> | `HtmlToTextOptions` | Change the plain text. Only with `plainText`.    |
+| <Chip>pretty</Chip>      | `boolean`           | Pretty print the HTML. Not used in plain text.   |

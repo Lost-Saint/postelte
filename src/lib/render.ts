@@ -1,5 +1,5 @@
 import { convert, type HtmlToTextOptions } from 'html-to-text'
-import pretty from 'pretty'
+import beautify from 'js-beautify'
 import type { Component } from 'svelte'
 import { render as renderComponent } from 'svelte/server'
 
@@ -39,8 +39,16 @@ export const render = async <Props extends Record<string, unknown>>(
         return renderAsPlainText(removeHydrationCode(body), options.textOptions)
     }
     const document = `${doctype}${addToHead(removeHydrationCode(body), removeHydrationCode(head))}`
-    return options?.pretty ? pretty(document) : document
+    return options?.pretty ? indent(document) : document
 }
+
+/** Keeps the contents of these elements as they are, because added spaces would show. */
+const indent = (markup: string) =>
+    beautify.html(markup, {
+        unformatted: ['code', 'pre', 'em', 'strong', 'span'],
+        indent_inner_html: true,
+        indent_size: 2,
+    })
 
 /** Puts what the template rendered with `<svelte:head>` in the head of the email, adding one if it has none. */
 const addToHead = (markup: string, head: string) => {

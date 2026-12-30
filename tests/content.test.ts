@@ -104,3 +104,9 @@ test('numbers the lines, but not in plain text', async () => {
         'a\n\nb',
     )
 })
+
+test('keeps code as it is when it indents the HTML', async () => {
+    const props = { code: 'if (a) {\n    b()\n}', theme: githubLight }
+    const html = await render({ template: CodeBlock, props, options: { pretty: true } })
+    expect(visible(strip(html)).trim()).toBe(props.code)
+})
