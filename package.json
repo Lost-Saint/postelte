@@ -1,5 +1,5 @@
 {
-  "name": "envelte",
+  "name": "postelte",
   "version": "0.1.0",
   "description": "Build emails with Svelte 5",
   "license": "MIT",
@@ -7,12 +7,12 @@
     "name": "lost-saint",
     "url": "https://github.com/Lost-Saint"
   },
-  "homepage": "https://envelte.vercel.app",
+  "homepage": "https://postelte.vercel.app",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lost-Saint/envelte.git"
+    "url": "git+https://github.com/Lost-Saint/postelte.git"
   },
-  "bugs": "https://github.com/Lost-Saint/envelte/issues",
+  "bugs": "https://github.com/Lost-Saint/postelte/issues",
   "keywords": [
     "svelte",
     "sveltekit",

@@ -1,26 +1,26 @@
-<div align="center"><strong>Envelte</strong></div>
+<div align="center"><strong>Postelte</strong></div>
 <div align="center">Build emails with Svelte 5.</div>
 <br />
 <div align="center">
-<a href="https://envelte.vercel.app/">Documentation</a> 
+<a href="https://postelte.vercel.app/">Documentation</a> 
 <span> · </span>
-<a href="https://github.com/Lost-Saint/envelte">GitHub</a> 
+<a href="https://github.com/Lost-Saint/postelte">GitHub</a> 
 </div>
 
 # Introduction
 
-With `envelte` you write email templates as Svelte components, and render them to HTML or plain text. The components work around the quirks of email clients such as Outlook, Gmail and Yahoo. You style them with plain style objects, without Tailwind.
+With `postelte` you write email templates as Svelte components, and render them to HTML or plain text. The components work around the quirks of email clients such as Outlook, Gmail and Yahoo. You style them with plain style objects, without Tailwind.
 
 # Installation
 
 Install the package to your existing SvelteKit project:
 
 ```bash title="npm"
-npm install envelte
+npm install postelte
 ```
 
 ```bash title="pnpm"
-pnpm install envelte
+pnpm install postelte
 ```
 
 # Getting started
@@ -31,7 +31,7 @@ pnpm install envelte
 
 ```html
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
+	import { Body, Button, Head, Hr, Html, Text } from 'postelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -58,7 +58,7 @@ This example uses [Nodemailer](https://nodemailer.com/about/) to send the email.
 import { SMTP_USER, SMTP_PASSWORD } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import nodemailer from 'nodemailer';
-import { render } from 'envelte';
+import { render } from 'postelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 const transporter = nodemailer.createTransport({
@@ -85,49 +85,49 @@ export async function POST() {
 }
 ```
 
-The [Nodemailer page](https://envelte.vercel.app/docs/integrations/nodemailer) shows how to set `SMTP_USER` and `SMTP_PASSWORD`.
+The [Nodemailer page](https://postelte.vercel.app/docs/integrations/nodemailer) shows how to set `SMTP_USER` and `SMTP_PASSWORD`.
 
 # Documentation
 
-For more information, please visit the [documentation](https://envelte.vercel.app/).
+For more information, please visit the [documentation](https://postelte.vercel.app/).
 
 # Components
 
 A set of standard components to help you build amazing emails without having to deal with the mess of creating table-based layouts and maintaining archaic markup.
 
-- [HTML](https://envelte.vercel.app/docs/components/HTML)
-- [Head](https://envelte.vercel.app/docs/components/head)
-- [Heading](https://envelte.vercel.app/docs/components/heading)
-- [Button](https://envelte.vercel.app/docs/components/button)
-- [Link](https://envelte.vercel.app/docs/components/link)
-- [Image](https://envelte.vercel.app/docs/components/image)
-- [Divider](https://envelte.vercel.app/docs/components/hr)
-- [Text](https://envelte.vercel.app/docs/components/text)
-- [Container](https://envelte.vercel.app/docs/components/container)
-- [Preview](https://envelte.vercel.app/docs/components/preview)
-- [Body](https://envelte.vercel.app/docs/components/body)
-- [Row](https://envelte.vercel.app/docs/components/row)
-- [Column](https://envelte.vercel.app/docs/components/column)
-- [Section](https://envelte.vercel.app/docs/components/section)
-- [Font](https://envelte.vercel.app/docs/components/font)
-- [Code Inline](https://envelte.vercel.app/docs/components/code-inline)
-- [Code Block](https://envelte.vercel.app/docs/components/code-block)
-- [Markdown](https://envelte.vercel.app/docs/components/markdown)
+- [HTML](https://postelte.vercel.app/docs/components/HTML)
+- [Head](https://postelte.vercel.app/docs/components/head)
+- [Heading](https://postelte.vercel.app/docs/components/heading)
+- [Button](https://postelte.vercel.app/docs/components/button)
+- [Link](https://postelte.vercel.app/docs/components/link)
+- [Image](https://postelte.vercel.app/docs/components/image)
+- [Divider](https://postelte.vercel.app/docs/components/hr)
+- [Text](https://postelte.vercel.app/docs/components/text)
+- [Container](https://postelte.vercel.app/docs/components/container)
+- [Preview](https://postelte.vercel.app/docs/components/preview)
+- [Body](https://postelte.vercel.app/docs/components/body)
+- [Row](https://postelte.vercel.app/docs/components/row)
+- [Column](https://postelte.vercel.app/docs/components/column)
+- [Section](https://postelte.vercel.app/docs/components/section)
+- [Font](https://postelte.vercel.app/docs/components/font)
+- [Code Inline](https://postelte.vercel.app/docs/components/code-inline)
+- [Code Block](https://postelte.vercel.app/docs/components/code-block)
+- [Markdown](https://postelte.vercel.app/docs/components/markdown)
 
 # Integrations
 
-Emails built with Envelte can be converted into HTML and sent using any email service provider. Here are some examples:
+Emails built with Postelte can be converted into HTML and sent using any email service provider. Here are some examples:
 
-- [Resend](https://envelte.vercel.app/docs/integrations/resend)
-- [Nodemailer](https://envelte.vercel.app/docs/integrations/nodemailer)
-- [SendGrid](https://envelte.vercel.app/docs/integrations/sendgrid)
-- [Postmark](https://envelte.vercel.app/docs/integrations/postmark)
-- [AWS SES](https://envelte.vercel.app/docs/integrations/aws-ses)
+- [Resend](https://postelte.vercel.app/docs/integrations/resend)
+- [Nodemailer](https://postelte.vercel.app/docs/integrations/nodemailer)
+- [SendGrid](https://postelte.vercel.app/docs/integrations/sendgrid)
+- [Postmark](https://postelte.vercel.app/docs/integrations/postmark)
+- [AWS SES](https://postelte.vercel.app/docs/integrations/aws-ses)
 
 # Author
 
 [lost-saint](https://github.com/Lost-Saint)
 
-Envelte started as a fork of [svelte-email](https://github.com/carstenlebek/svelte-email) by Carsten Lebek. Many components are based on [React Email](https://github.com/resend/react-email) by Bu Kinoshita and Zeno Rocha.
+Postelte started as a fork of [svelte-email](https://github.com/carstenlebek/svelte-email) by Carsten Lebek. Many components are based on [React Email](https://github.com/resend/react-email) by Bu Kinoshita and Zeno Rocha.
 
 See [LICENSE](LICENSE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

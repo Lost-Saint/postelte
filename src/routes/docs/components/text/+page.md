@@ -6,7 +6,7 @@ A block of text separated by blank spaces.
 
 ```svelte
 <script>
-	import { Text } from 'envelte';
+	import { Text } from 'postelte';
 </script>
 
 <Text>Hello, world!</Text>

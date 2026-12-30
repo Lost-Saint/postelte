@@ -1,15 +1,15 @@
 # Send email using Resend
 
-Learn how to send an email using Envelte and the Resend Node.js SDK.
+Learn how to send an email using Postelte and the Resend Node.js SDK.
 
 ## 1. Install dependencies
 
 ```bash title="npm"
-npm install envelte resend
+npm install postelte resend
 ```
 
 ```bash title="pnpm"
-pnpm add envelte resend
+pnpm add postelte resend
 ```
 
 ## 2. Create an email using Svelte
@@ -22,7 +22,7 @@ Start by building your email template in a `.svelte` file. For example, let's cr
 
 ```svelte title="src/lib/emails/Hello.svelte"
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
+	import { Body, Button, Head, Hr, Html, Text } from 'postelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -67,7 +67,7 @@ Next, create a server route that converts the Svelte template to HTML and plain 
 import { RESEND_API_KEY } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import { Resend } from 'resend';
-import { render } from 'envelte';
+import { render } from 'postelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 const resend = new Resend(RESEND_API_KEY);

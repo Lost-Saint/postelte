@@ -12,7 +12,7 @@ npm install shiki
 
 ```svelte
 <script>
-	import { CodeBlock } from 'envelte';
+	import { CodeBlock } from 'postelte';
 	import javascript from 'shiki/langs/javascript.mjs';
 	import githubLight from 'shiki/themes/github-light.mjs';
 

@@ -6,7 +6,7 @@ Display an image in your email.
 
 ```svelte
 <script>
-	import { Img } from 'envelte';
+	import { Img } from 'postelte';
 </script>
 
 <Img

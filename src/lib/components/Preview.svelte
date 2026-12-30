@@ -27,7 +27,7 @@
 </svelte:head>
 
 <div
-    id="__envelte-preview"
+    id="__postelte-preview"
     {...rest}
     style={styleToString({
         display: 'none',

@@ -6,7 +6,7 @@ Contains head components, related to the document such as style and meta element
 
 ```svelte
 <script>
-	import { Head } from 'envelte';
+	import { Head } from 'postelte';
 </script>
 
 <Head>

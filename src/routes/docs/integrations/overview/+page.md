@@ -2,7 +2,7 @@
 
 Leverage different email service providers to send emails using Svelte.
 
-In order to use Envelte with any email service provider, you’ll need to convert the components made with Svelte into a HTML string. This is done using the render utility. 
+In order to use Postelte with any email service provider, you’ll need to convert the components made with Svelte into a HTML string. This is done using the render utility. 
 
 <script>
 	import Card from "#docs/Card.svelte";

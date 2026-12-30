@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "envelte",
+      "name": "postelte",
       "dependencies": {
         "@types/html-to-text": "^9.0.4",
         "csstype": "^3.1.1",

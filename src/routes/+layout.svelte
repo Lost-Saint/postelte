@@ -38,20 +38,20 @@
 
 <svelte:head>
     {#if position}
-        <title>{position.current.section}: {position.current.title} | Envelte</title>
+        <title>{position.current.section}: {position.current.title} | Postelte</title>
     {/if}
 </svelte:head>
 
 <header>
     <a class="logo" href={resolve('/docs')}>
         <img src={logo} alt="" width="36" height="36" />
-        <span>ENVELTE</span>
+        <span>POSTELTE</span>
     </a>
     <nav class="links" aria-label="Main">
         <a class="wide" href={resolve('/docs')}>Docs</a>
         <a class="wide" href={resolve('/docs/examples/airbnb-review')}>Examples</a>
         <a
-            href="https://github.com/Lost-Saint/envelte"
+            href="https://github.com/Lost-Saint/postelte"
             aria-label="GitHub"
         ><GitHubIcon /></a>
         <ThemeToggle />

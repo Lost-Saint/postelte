@@ -6,7 +6,7 @@ Create a new email template in the `src/lib/emails` directory:
 
 ```svelte title="src/lib/emails/welcome.svelte"
 <script lang="ts">
-	import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from 'envelte';
+	import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from 'postelte';
 
 	let { firstName = 'John' } = $props();
 
@@ -63,7 +63,7 @@ Create a new email template in the `src/lib/emails` directory:
 <Html lang="en">
 	<Head />
 	<Body style={main}>
-		<Preview preview="Welcome to envelte" />
+		<Preview preview="Welcome to postelte" />
 		<Container style={container}>
 			<Img
 				src="https://svelte.dev/svelte-logo-horizontal.svg"
@@ -72,16 +72,16 @@ Create a new email template in the `src/lib/emails` directory:
 				width="200"
 				height="50"
 			/>
-			<Text style={paragraph}>{firstName}, welcome to envelte</Text>
+			<Text style={paragraph}>{firstName}, welcome to postelte</Text>
 			<Text style={paragraph}>A Svelte component library for building responsive emails</Text>
 			<Section style={btnContainer}>
-				<Button style={button} href="https://github.com/Lost-Saint/envelte">
+				<Button style={button} href="https://github.com/Lost-Saint/postelte">
 					View on GitHub
 				</Button>
 			</Section>
 			<Text style={paragraph}>Happy coding!</Text>
 			<Hr style={hr} />
-			<Text style={footer}>Envelte</Text>
+			<Text style={footer}>Postelte</Text>
 		</Container>
 	</Body>
 </Html>
@@ -91,12 +91,12 @@ Create a new email template in the `src/lib/emails` directory:
 
 ### HTML
 
-The email templates have to be rendered to HTML on the server. This can be done using the `render` function from `envelte`:
+The email templates have to be rendered to HTML on the server. This can be done using the `render` function from `postelte`:
 
 ```js title="src/routes/send-welcome-email/+server.ts"
 import WelcomeEmail from '#lib/emails/welcome.svelte';
 import { json } from '@sveltejs/kit';
-import { render } from 'envelte';
+import { render } from 'postelte';
 
 export async function GET() {
 	const html = await render({
@@ -119,7 +119,7 @@ To generate a plain text version of the email, you can set the `plainText` optio
 ```js title="src/routes/send-welcome-email/+server.ts"
 import WelcomeEmail from '#lib/emails/welcome.svelte';
 import { json } from '@sveltejs/kit';
-import { render } from 'envelte';
+import { render } from 'postelte';
 
 export async function GET() {
 	const plainText = await render({

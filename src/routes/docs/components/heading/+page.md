@@ -6,7 +6,7 @@ A block of heading text.
 
 ```svelte
 <script>
-	import { Heading } from 'envelte';
+	import { Heading } from 'postelte';
 </script>
 
 <Heading as="h1">Hello world</Heading>

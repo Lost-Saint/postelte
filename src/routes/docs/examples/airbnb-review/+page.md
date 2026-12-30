@@ -17,7 +17,7 @@
 		Preview,
 		Section,
 		Text
-	} from 'envelte';
+	} from 'postelte';
 
 	const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
 

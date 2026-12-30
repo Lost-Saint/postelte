@@ -1,15 +1,15 @@
 # Send email using AWS SES
 
-Learn how to send an email using Envelte and the AWS SDK for JavaScript.
+Learn how to send an email using Postelte and the AWS SDK for JavaScript.
 
 ## 1. Install dependencies
 
 ```bash title="npm"
-npm install envelte @aws-sdk/client-sesv2
+npm install postelte @aws-sdk/client-sesv2
 ```
 
 ```bash title="pnpm"
-pnpm add envelte @aws-sdk/client-sesv2
+pnpm add postelte @aws-sdk/client-sesv2
 ```
 
 ## 2. Create an email using Svelte
@@ -22,7 +22,7 @@ Start by building your email template in a `.svelte` file. For example, let's cr
 
 ```svelte title="src/lib/emails/Hello.svelte"
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
+	import { Body, Button, Head, Hr, Html, Text } from 'postelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -71,7 +71,7 @@ Next, create a server route that converts the Svelte template to HTML and plain 
 import { AWS_REGION, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import { SendEmailCommand, SESv2Client } from '@aws-sdk/client-sesv2';
-import { render } from 'envelte';
+import { render } from 'postelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 const ses = new SESv2Client({

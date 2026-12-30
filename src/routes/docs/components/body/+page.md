@@ -6,7 +6,7 @@ A component to wrap the content of the email. It goes after [Head](/docs/compone
 
 ```svelte
 <script>
-	import { Body, Head, Html, Text } from 'envelte';
+	import { Body, Head, Html, Text } from 'postelte';
 </script>
 
 <Html>

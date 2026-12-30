@@ -1,8 +1,8 @@
 # Installation
 
-To start using `envelte` in your SvelteKit project, you just need to install the package:
+To start using `postelte` in your SvelteKit project, you just need to install the package:
 
-```bash title="Install envelte"
-npm install envelte
+```bash title="Install postelte"
+npm install postelte
 ```
 

@@ -6,7 +6,7 @@ A layout component that centers all the email content.
 
 ```svelte
 <script>
-	import { Container } from 'envelte';
+	import { Container } from 'postelte';
 </script>
 
 <Container>

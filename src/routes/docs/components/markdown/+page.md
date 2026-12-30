@@ -6,7 +6,7 @@ Turns Markdown into HTML with inline styles.
 
 ```svelte
 <script>
-	import { Markdown } from 'envelte';
+	import { Markdown } from 'postelte';
 
 	let { notes } = $props();
 </script>
@@ -40,7 +40,7 @@ The `codeBlock` snippet gets the `code` and the `lang` that follows the opening 
 
 ```svelte
 <script>
-	import { CodeBlock, Markdown } from 'envelte';
+	import { CodeBlock, Markdown } from 'postelte';
 	import css from 'shiki/langs/css.mjs';
 	import javascript from 'shiki/langs/javascript.mjs';
 	import githubLight from 'shiki/themes/github-light.mjs';

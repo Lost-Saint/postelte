@@ -6,7 +6,7 @@ Transform Svelte components into HTML email templates.
 
 ```svelte title="src/lib/emails/Hello.svelte"
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
+	import { Body, Button, Head, Hr, Html, Text } from 'postelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -27,7 +27,7 @@ Transform Svelte components into HTML email templates.
 
 ```js title="src/routes/emails/hello/+server.js"
 import { json } from '@sveltejs/kit';
-import { render } from 'envelte';
+import { render } from 'postelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 export async function GET() {
@@ -48,7 +48,7 @@ This will return the following HTML:
 
 ```html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html id="__envelte" dir="ltr" lang="en">
+<html id="__postelte" dir="ltr" lang="en">
   <head>
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta name="x-apple-disable-message-reformatting" />
@@ -78,7 +78,7 @@ Here’s how to convert a Svelte component into plain text.
 
 ```js title="src/routes/emails/hello/+server.js"
 import { json } from '@sveltejs/kit';
-import { render } from 'envelte';
+import { render } from 'postelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 export async function GET() {
@@ -110,7 +110,7 @@ Visit Svelte [https://svelte.dev]
 
 ### Change the plain text
 
-`textOptions` takes the [options of html-to-text](https://github.com/html-to-text/node-html-to-text/blob/master/packages/html-to-text/README.md#options). Your selectors are added to the ones that Envelte uses.
+`textOptions` takes the [options of html-to-text](https://github.com/html-to-text/node-html-to-text/blob/master/packages/html-to-text/README.md#options). Your selectors are added to the ones that Postelte uses.
 
 ```js title="src/routes/emails/hello/+server.js"
 const text = await render({
@@ -141,7 +141,7 @@ sveltekit({
 
 ```svelte title="src/lib/emails/Order.svelte"
 <script lang="ts">
-	import { Body, Head, Html, Text } from 'envelte';
+	import { Body, Head, Html, Text } from 'postelte';
 	import { getOrder } from '#lib/server/orders';
 
 	let { id }: { id: string } = $props();
