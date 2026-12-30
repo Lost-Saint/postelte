@@ -6,7 +6,7 @@ A link that is styled to look like a button.
 
 ```svelte
 <script>
-	import { Button } from 'svelte-email';
+	import { Button } from 'envelte';
 </script>
 
 <Button href="https://example.com" style={{ color: '#61dafb', padding: '12px 20px' }}>

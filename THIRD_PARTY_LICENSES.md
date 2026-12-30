@@ -1,6 +1,6 @@
 # Third-party licenses
 
-Parts of svelte-email are ported from [react-email](https://github.com/resend/react-email), under this license:
+Parts of envelte are ported from [react-email](https://github.com/resend/react-email), under this license:
 
 Copyright 2024 Plus Five Five, Inc
 

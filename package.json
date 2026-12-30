@@ -1,11 +1,25 @@
 {
-  "name": "svelte-email",
-  "version": "0.0.4",
-  "description": "Build emails with Svelte",
+  "name": "envelte",
+  "version": "0.1.0",
+  "description": "Build emails with Svelte 5",
   "license": "MIT",
   "author": {
-    "name": "Carsten Lebek"
+    "name": "lost-saint",
+    "url": "https://github.com/Lost-Saint"
   },
+  "homepage": "https://envelte.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lost-Saint/envelte.git"
+  },
+  "bugs": "https://github.com/Lost-Saint/envelte/issues",
+  "keywords": [
+    "svelte",
+    "sveltekit",
+    "email",
+    "html-email",
+    "email-templates"
+  ],
   "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "vite dev",
@@ -27,7 +41,9 @@
     "THIRD_PARTY_LICENSES.md"
   ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "types": "./dist/types/index.d.ts",
   "svelte": "./dist/src/index.js",
   "imports": {

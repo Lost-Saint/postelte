@@ -1,8 +1,8 @@
 # Installation
 
-To start using `svelte-email` in your SvelteKit project, you just need to install the package:
+To start using `envelte` in your SvelteKit project, you just need to install the package:
 
-```bash title="Install svelte-email"
-npm install svelte-email
+```bash title="Install envelte"
+npm install envelte
 ```
 

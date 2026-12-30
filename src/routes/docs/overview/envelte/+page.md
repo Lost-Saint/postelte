@@ -1,4 +1,4 @@
-# Svelte Email
+# Envelte
 
 Build and send emails using Svelte and TypeScript.
 
@@ -31,7 +31,7 @@ This is a set of standard components to help you build amazing emails without ha
 
 ### Integrations
 
-In order to use Svelte Email with any email service provider, you’ll need to convert the components made with Svelte into a HTML string. This is done using the [render](/docs/utilities/render) utility.
+In order to use Envelte with any email service provider, you’ll need to convert the components made with Svelte into a HTML string. This is done using the [render](/docs/utilities/render) utility.
 
 <CardGroup cols={2}>
 	<Card title="Resend" description="Send emails using Resend." href="/docs/integrations/resend" />
@@ -43,9 +43,6 @@ In order to use Svelte Email with any email service provider, you’ll need to c
 
 ### Author
 
-- Carsten Lebek ([@carstenlebek1](https://twitter.com/carstenlebek1))
+[lost-saint](https://github.com/Lost-Saint)
 
-#### Based on [React Email](https://github.com/resendlabs/react-email) by
-
-- Bu Kinoshita ([@bukinoshita](https://twitter.com/bukinoshita))
-- Zeno Rocha ([@zenorocha](https://twitter.com/zenorocha))
+Envelte started as a fork of [svelte-email](https://github.com/carstenlebek/svelte-email) by Carsten Lebek. Many components are based on [React Email](https://github.com/resend/react-email) by Bu Kinoshita and Zeno Rocha.

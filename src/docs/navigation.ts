@@ -8,7 +8,7 @@ export type DocsPath = Extract<RouteId, `/docs/${string}`>
  * The address of a docs page. `resolve` takes one argument list per route, and TypeScript cannot match a
  * union against more than 25 of those. No docs route has parameters, so one of them can stand in for all.
  */
-export const docsHref = (path: DocsPath) => resolve(path as '/docs/overview/svelte-email')
+export const docsHref = (path: DocsPath) => resolve(path as '/docs/overview/envelte')
 
 export interface DocsLink {
     title: string
@@ -24,7 +24,7 @@ export interface DocsSection {
 export const sections: readonly DocsSection[] = [
     {
         title: 'Overview',
-        links: [{ title: 'Svelte Email', path: '/docs/overview/svelte-email' }],
+        links: [{ title: 'Envelte', path: '/docs/overview/envelte' }],
     },
     {
         title: 'Getting Started',
@@ -39,6 +39,7 @@ export const sections: readonly DocsSection[] = [
         links: [
             { title: 'HTML', path: '/docs/components/HTML' },
             { title: 'Head', path: '/docs/components/head' },
+            { title: 'Body', path: '/docs/components/body' },
             { title: 'Button', path: '/docs/components/button' },
             { title: 'Container', path: '/docs/components/container' },
             { title: 'Row', path: '/docs/components/row' },

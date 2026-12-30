@@ -7,7 +7,6 @@
     import { page } from '$app/state'
     import GitHubIcon from '~icons/ri/github-fill'
     import MenuIcon from '~icons/ri/menu-line'
-    import TwitterIcon from '~icons/ri/twitter-fill'
     import '#docs/docs.css'
     import logo from '../img/svelte-logo.svg'
     import type { LayoutProps } from './$types'
@@ -39,21 +38,20 @@
 
 <svelte:head>
     {#if position}
-        <title>{position.current.section}: {position.current.title} | Svelte</title>
+        <title>{position.current.section}: {position.current.title} | Envelte</title>
     {/if}
 </svelte:head>
 
 <header>
     <a class="logo" href={resolve('/docs')}>
         <img src={logo} alt="" width="36" height="36" />
-        <span>SVELTE EMAIL</span>
+        <span>ENVELTE</span>
     </a>
     <nav class="links" aria-label="Main">
         <a class="wide" href={resolve('/docs')}>Docs</a>
         <a class="wide" href={resolve('/docs/examples/airbnb-review')}>Examples</a>
-        <a href="https://twitter.com/carstenlebek1" aria-label="Twitter"><TwitterIcon /></a>
         <a
-            href="https://github.com/carstenlebek/svelte-email"
+            href="https://github.com/Lost-Saint/envelte"
             aria-label="GitHub"
         ><GitHubIcon /></a>
         <ThemeToggle />

@@ -6,7 +6,7 @@ A short piece of code within a line of text.
 
 ```svelte
 <script>
-	import { CodeInline, Text } from 'svelte-email';
+	import { CodeInline, Text } from 'envelte';
 </script>
 
 <Text>

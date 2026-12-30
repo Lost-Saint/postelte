@@ -1,6 +1,6 @@
 import { sections } from '#docs/navigation.js'
 
-const origin = 'https://svelte-email.vercel.app'
+const origin = 'https://envelte.vercel.app'
 
 export function GET() {
     const urls = sections

@@ -17,9 +17,9 @@
 		Preview,
 		Section,
 		Text
-	} from 'svelte-email';
+	} from 'envelte';
 
-	const baseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
+	const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
 
 	let {
 		authorName = 'Alex',

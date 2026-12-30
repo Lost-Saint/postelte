@@ -1,15 +1,15 @@
 # Send email using Nodemailer
 
-Learn how to send an email using Svelte Email and Nodemailer.
+Learn how to send an email using Envelte and Nodemailer.
 
 ## 1. Install dependencies
 
 ```bash title="npm"
-npm install svelte-email nodemailer
+npm install envelte nodemailer
 ```
 
 ```bash title="pnpm"
-pnpm add svelte-email nodemailer
+pnpm add envelte nodemailer
 ```
 
 ## 2. Create an email using Svelte
@@ -22,7 +22,7 @@ Start by building your email template in a `.svelte` file. For example, let's cr
 
 ```svelte title="src/lib/emails/Hello.svelte"
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
+	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -69,7 +69,7 @@ Next, create a server route that converts the Svelte template to HTML and plain 
 import { SMTP_USER, SMTP_PASSWORD } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import nodemailer from 'nodemailer';
-import { render } from 'svelte-email';
+import { render } from 'envelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 const transporter = nodemailer.createTransport({

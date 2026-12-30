@@ -8,7 +8,7 @@ To put content side by side, add a [Row](/docs/components/row) with columns.
 
 ```svelte
 <script>
-	import { Section, Text } from 'svelte-email';
+	import { Section, Text } from 'envelte';
 </script>
 
 <Section style={{ padding: '24px' }}>

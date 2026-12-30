@@ -6,7 +6,7 @@ A column of a [Row](/docs/components/row).
 
 ```svelte
 <script>
-	import { Column, Row } from 'svelte-email';
+	import { Column, Row } from 'envelte';
 </script>
 
 <Row>

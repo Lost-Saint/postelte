@@ -8,11 +8,11 @@ A preview text that will be displayed in the inbox of the recipient.
 
 ```svelte
 <script>
-	import { Body, Preview } from 'svelte-email';
+	import { Body, Preview } from 'envelte';
 </script>
 
 <Body>
-	<Preview preview="Welcome to svelte-email" />
+	<Preview preview="Welcome to envelte" />
 	<!-- ... -->
 </Body>
 ```

@@ -56,7 +56,7 @@
 <Html lang="en">
     <Head />
     <Body style={main}>
-        <Preview preview="Welcome to svelte-email" />
+        <Preview preview="Welcome to envelte" />
         <Container style={container}>
             <Img
                 src="https://svelte.dev/svelte-logo-horizontal.svg"
@@ -65,14 +65,14 @@
                 width="200"
                 height="50"
             />
-            <Text style={paragraph}>{firstName}, welcome to svelte-email</Text>
+            <Text style={paragraph}>{firstName}, welcome to envelte</Text>
             <Text style={paragraph}>
                 A Svelte component library for building responsive emails
             </Text>
             <Section style={btnContainer}>
                 <Button
                     style={button}
-                    href="https://github.com/carstenlebek/svelte-email"
+                    href="https://github.com/Lost-Saint/envelte"
                 >
                     View on GitHub
                 </Button>
@@ -80,7 +80,7 @@
             <Text style={paragraph}>Happy coding!</Text>
             <Hr style={hr} />
             <Text style={footer}>
-                Carsten Lebek
+                Envelte
             </Text>
         </Container>
     </Body>

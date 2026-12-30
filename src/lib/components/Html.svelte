@@ -4,6 +4,6 @@
     let { dir = 'ltr', lang = 'en', children, ...rest }: HTMLHtmlAttributes = $props()
 </script>
 
-<html {...rest} id="__svelte-email" {dir} {lang}>
+<html {...rest} id="__envelte" {dir} {lang}>
     {@render children?.()}
 </html>

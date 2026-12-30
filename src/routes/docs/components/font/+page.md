@@ -6,7 +6,7 @@ Sets the font of the whole email, with a fallback for the clients that cannot lo
 
 ```svelte
 <script>
-	import { Font, Head, Html } from 'svelte-email';
+	import { Font, Head, Html } from 'envelte';
 </script>
 
 <Html>

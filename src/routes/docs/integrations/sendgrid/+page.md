@@ -1,15 +1,15 @@
 # Send email using SendGrid
 
-Learn how to send an email using Svelte Email and the SendGrid Node.js SDK.
+Learn how to send an email using Envelte and the SendGrid Node.js SDK.
 
 ## 1. Install dependencies
 
 ```bash title="npm"
-npm install svelte-email @sendgrid/mail
+npm install envelte @sendgrid/mail
 ```
 
 ```bash title="pnpm"
-pnpm add svelte-email @sendgrid/mail
+pnpm add envelte @sendgrid/mail
 ```
 
 ## 2. Create an email using Svelte
@@ -22,7 +22,7 @@ Start by building your email template in a `.svelte` file. For example, let's cr
 
 ```svelte title="src/lib/emails/Hello.svelte"
 <script>
-	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
+	import { Body, Button, Head, Hr, Html, Text } from 'envelte';
 
 	let { name = 'World' } = $props();
 </script>
@@ -67,7 +67,7 @@ Next, create a server route that converts the Svelte template to HTML and plain 
 import { SENDGRID_API_KEY } from '$app/env/private';
 import { json } from '@sveltejs/kit';
 import sendgrid from '@sendgrid/mail';
-import { render } from 'svelte-email';
+import { render } from 'envelte';
 import Hello from '#lib/emails/Hello.svelte';
 
 sendgrid.setApiKey(SENDGRID_API_KEY);

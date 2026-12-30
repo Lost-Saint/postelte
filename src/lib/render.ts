@@ -76,7 +76,7 @@ const renderAsPlainText = (markup: string, options?: HtmlToTextOptions) =>
         ...options,
         selectors: [
             { selector: 'img', format: 'skip' },
-            { selector: '#__svelte-email-preview', format: 'skip' },
+            { selector: '#__envelte-preview', format: 'skip' },
             { selector: '[data-skip-in-text]', format: 'skip' },
             { selector: '[data-text-format="dataTable"]', format: 'dataTable' },
             // Without this, the text of neighbouring columns runs together on one line.

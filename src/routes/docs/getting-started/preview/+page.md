@@ -8,7 +8,7 @@ Load the template, and render it to HTML and plain text:
 
 ```js title="src/routes/preview/[name]/+page.server.js"
 import { error } from '@sveltejs/kit';
-import { render } from 'svelte-email';
+import { render } from 'envelte';
 
 // Empty in production, so the templates are only listed during development.
 /** @type {Record<string, () => Promise<any>>} */
@@ -59,7 +59,7 @@ When a template needs props, export the ones for the preview from its module scr
 </script>
 
 <script>
-	import { Body, Head, Html, Text } from 'svelte-email';
+	import { Body, Head, Html, Text } from 'envelte';
 
 	let { product } = $props();
 </script>

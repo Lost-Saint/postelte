@@ -27,7 +27,7 @@
 </svelte:head>
 
 <div
-    id="__svelte-email-preview"
+    id="__envelte-preview"
     {...rest}
     style={styleToString({
         display: 'none',

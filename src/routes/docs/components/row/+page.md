@@ -6,7 +6,7 @@ Puts columns side by side. A `Column` always goes in a `Row`.
 
 ```svelte
 <script>
-	import { Column, Row, Section } from 'svelte-email';
+	import { Column, Row, Section } from 'envelte';
 </script>
 
 <Section>

@@ -6,7 +6,7 @@ A Svelte html component to wrap emails.
 
 ```svelte
 <script>
-	import { Body, Head, Html } from 'svelte-email';
+	import { Body, Head, Html } from 'envelte';
 </script>
 
 <Html lang="en">
