@@ -16,7 +16,7 @@ pnpm add svelte-email aws-sdk
 
 Start by building your email template in a `.svelte` file. For example, let's create a simple email template called `Hello.svelte`:
 
-```svelte title="src/$lib/emails/Hello.svelte"
+```svelte title="src/lib/emails/Hello.svelte"
 <script>
 	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
 
@@ -41,13 +41,13 @@ Next, create a server route that will convert the Svelte template to HTML and se
 
 ```js title="src/routes/emails/hello/+server.js"
 import { render } from 'svelte-email';
-import Hello from '$lib/emails/Hello.svelte';
+import Hello from '#lib/emails/Hello.svelte';
 import AWS from 'aws-sdk';
 
 AWS.config.update({ region: process.env.AWS_SES_REGION });
 
 const emailHtml = await render({
-	component: Hello,
+	template: Hello,
 	props: {
 		name: 'Svelte'
 	}

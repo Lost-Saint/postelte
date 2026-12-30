@@ -2,9 +2,9 @@
 
 ## Creating email templates
 
-Create a new email template in the `src/$lib/emails` directory:
+Create a new email template in the `src/lib/emails` directory:
 
-```svelte title="src/$lib/emails/welcome.svelte"
+```svelte title="src/lib/emails/welcome.svelte"
 <script lang="ts">
 	import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from 'svelte-email';
 
@@ -94,10 +94,11 @@ Create a new email template in the `src/$lib/emails` directory:
 The email templates have to be rendered to HTML on the server. This can be done using the `render` function from `svelte-email`:
 
 ```js title="src/routes/send-welcome-email/+server.ts"
-import WelcomeEmail from '$lib/emails/welcome.svelte';
+import WelcomeEmail from '#lib/emails/welcome.svelte';
+import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
 
-export async function get() {
+export async function GET() {
 	const html = await render({
 		template: WelcomeEmail,
 		props: {
@@ -105,21 +106,22 @@ export async function get() {
 		}
 	});
 
-	return {
-		html
-	};
+	return json({ html });
 }
 ```
+
+`#lib` stands for `src/lib` in SvelteKit 3. In SvelteKit 2, write `$lib` instead.
 
 ### Plain text
 
 To generate a plain text version of the email, you can set the `plainText` option to `true`:
 
 ```js title="src/routes/send-welcome-email/+server.ts"
-import WelcomeEmail from '$lib/emails/welcome.svelte';
+import WelcomeEmail from '#lib/emails/welcome.svelte';
+import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
 
-export async function get() {
+export async function GET() {
 	const plainText = await render({
 		template: WelcomeEmail,
 		props: {
@@ -130,8 +132,6 @@ export async function get() {
 		}
 	});
 
-	return {
-		plainText
-	};
+	return json({ plainText });
 }
 ```

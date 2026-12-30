@@ -4,7 +4,7 @@ Transform Svelte components into HTML email templates.
 
 ## 1. Create an email using Svelte
 
-```svelte title="src/$lib/emails/Hello.svelte"
+```svelte title="src/lib/emails/Hello.svelte"
 <script>
 	import { Body, Button, Head, Hr, Html, Text } from 'svelte-email';
 
@@ -28,7 +28,7 @@ Transform Svelte components into HTML email templates.
 ```js title="src/routes/emails/hello/+server.js"
 import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
-import Hello from '$lib/emails/Hello.svelte';
+import Hello from '#lib/emails/Hello.svelte';
 
 export async function GET() {
 	const html = await render({
@@ -79,7 +79,7 @@ Here’s how to convert a Svelte component into plain text.
 ```js title="src/routes/emails/hello/+server.js"
 import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
-import Hello from '$lib/emails/Hello.svelte';
+import Hello from '#lib/emails/Hello.svelte';
 
 export async function GET() {
 	const text = await render({
@@ -139,10 +139,10 @@ sveltekit({
 });
 ```
 
-```svelte title="src/$lib/emails/Order.svelte"
+```svelte title="src/lib/emails/Order.svelte"
 <script lang="ts">
 	import { Body, Head, Html, Text } from 'svelte-email';
-	import { getOrder } from '$lib/server/orders';
+	import { getOrder } from '#lib/server/orders';
 
 	let { id }: { id: string } = $props();
 

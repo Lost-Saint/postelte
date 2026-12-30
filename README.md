@@ -29,7 +29,7 @@ pnpm install svelte-email
 
 ## 1. Create an email using Svelte
 
-`src/$lib/emails/Hello.svelte`
+`src/lib/emails/Hello.svelte`
 
 ```html
 <script>
@@ -58,7 +58,7 @@ This example uses [Nodemailer](https://nodemailer.com/about/) to send the email.
 
 ```js
 import { render } from 'svelte-email';
-import Hello from '$lib/emails/Hello.svelte';
+import Hello from '#lib/emails/Hello.svelte';
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({

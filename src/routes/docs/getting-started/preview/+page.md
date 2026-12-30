@@ -11,6 +11,7 @@ import { error } from '@sveltejs/kit';
 import { render } from 'svelte-email';
 
 // Empty in production, so the templates are only listed during development.
+/** @type {Record<string, () => Promise<any>>} */
 const templates = import.meta.env.DEV ? import.meta.glob('/src/lib/emails/*.svelte') : {};
 
 export async function load({ params }) {

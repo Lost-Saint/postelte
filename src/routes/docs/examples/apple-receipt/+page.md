@@ -16,9 +16,9 @@
 		Preview,
 		Row,
 		Section,
+		styleToString,
 		Text
-	} from '$lib';
-	import { styleToString } from '$lib/utils';
+	} from 'svelte-email';
 
 	const baseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
 
@@ -265,7 +265,7 @@
 						<td style={styleToString(informationTableColumn)} width={320} colSpan={2}>
 							<span style={styleToString(informationTableLabel)}>APPLE ID</span>
 							<br />
-							<Link>zeno.rocha@gmail.com</Link>
+							<Link href="">zeno.rocha@gmail.com</Link>
 						</td>
 						<td width={340} style={styleToString(informationTableColumn)} rowSpan={3}>
 							<span style={styleToString(informationTableLabel)}>BILLED TO</span>
@@ -301,7 +301,7 @@
 						<td style={styleToString(informationTableColumn)}>
 							<span style={styleToString(informationTableColumn)}>DOCUMENT NO.</span>
 							<br />
-							<Link>121565300446</Link>
+							<Link href="">121565300446</Link>
 						</td>
 					</tr>
 				</tbody>

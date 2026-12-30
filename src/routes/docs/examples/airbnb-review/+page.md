@@ -17,7 +17,7 @@
 		Preview,
 		Section,
 		Text
-	} from '$lib';
+	} from 'svelte-email';
 
 	const baseUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '';
 
