@@ -30,8 +30,8 @@ import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
 import Hello from '$lib/emails/Hello.svelte';
 
-export function GET() {
-	const html = render({
+export async function GET() {
+	const html = await render({
 		template: Hello,
 		props: {
 			name: 'World'
@@ -81,8 +81,8 @@ import { json } from '@sveltejs/kit';
 import { render } from 'svelte-email';
 import Hello from '$lib/emails/Hello.svelte';
 
-export function GET() {
-	const text = render({
+export async function GET() {
+	const text = await render({
 		template: Hello,
 		props: {
 			name: 'World'
@@ -107,6 +107,38 @@ Hello, World!
 
 Visit Svelte [https://svelte.dev]
 ```
+
+## Load data in a template
+
+A template can load its own data with `await`. Svelte still marks this as experimental, so turn it on first:
+
+```js title="vite.config.js"
+sveltekit({
+	compilerOptions: {
+		experimental: { async: true }
+	}
+});
+```
+
+```svelte title="src/$lib/emails/Order.svelte"
+<script lang="ts">
+	import { Body, Head, Html, Text } from 'svelte-email';
+	import { getOrder } from '$lib/server/orders';
+
+	let { id }: { id: string } = $props();
+
+	const order = $derived(await getOrder(id));
+</script>
+
+<Html>
+	<Head />
+	<Body>
+		<Text>Your order of {order.product} is on its way.</Text>
+	</Body>
+</Html>
+```
+
+`render` waits for the data. When loading it fails, `render` rejects, so a half-finished email is never sent.
 
 ## Options
 

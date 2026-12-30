@@ -46,7 +46,7 @@ import AWS from 'aws-sdk';
 
 AWS.config.update({ region: process.env.AWS_SES_REGION });
 
-const emailHtml = render({
+const emailHtml = await render({
 	component: Hello,
 	props: {
 		name: 'Svelte'

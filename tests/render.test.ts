@@ -3,8 +3,9 @@ import { render } from '../src/lib/index.js'
 import Attributes from './templates/Attributes.svelte'
 import Fragment from './templates/Fragment.svelte'
 import Full from './templates/Full.svelte'
+import Throws from './templates/Throws.svelte'
 
-const html = render({ template: Full, props: { name: 'Ada' } })
+const html = await render({ template: Full, props: { name: 'Ada' } })
 
 test('leaves out everything Svelte adds for hydration, but keeps the Outlook comments', () => {
     expect(html.match(/<!--(?!\[if mso\]).*?-->/g)).toBeNull()
@@ -12,8 +13,8 @@ test('leaves out everything Svelte adds for hydration, but keeps the Outlook com
     expect(html.match(/<!--\[if mso\]>/g)).toHaveLength(2)
 })
 
-test('passes attributes on to the element of every component', () => {
-    const attributes = render({ template: Attributes })
+test('passes attributes on to the element of every component', async () => {
+    const attributes = await render({ template: Attributes })
     expect(attributes.match(/ class="c"/g)).toHaveLength(15)
     expect(attributes.match(/ data-test="yes"/g)).toHaveLength(15)
     expect(attributes).toMatch(/<img[^>]* width="96" height="30"/)
@@ -33,16 +34,16 @@ test('puts the preview title and the font in the head', () => {
     expect(head).toContain("*{font-family:'Inter',Arial,sans-serif;}")
 })
 
-test('adds a head to a template without one', () => {
+test('adds a head to a template without one', async () => {
     const title = '<head><title>$&amp; title</title></head>'
-    expect(render({ template: Fragment, props: { html: true } })).toContain(
+    expect(await render({ template: Fragment, props: { html: true } })).toContain(
         `<html lang="nl">${title}`,
     )
-    expect(render({ template: Fragment })).toContain(`transitional.dtd">${title}`)
+    expect(await render({ template: Fragment })).toContain(`transitional.dtd">${title}`)
 })
 
-test('leaves out the script that logs invalid nesting during development', () => {
-    expect(render({ template: Fragment, props: { html: true } })).not.toContain('<script')
+test('leaves out the script that logs invalid nesting during development', async () => {
+    expect(await render({ template: Fragment, props: { html: true } })).not.toContain('<script')
 })
 
 test('puts body styles on the cell, for Yahoo and AOL', () => {
@@ -81,14 +82,18 @@ test('pads a button in Outlook too', () => {
     expect(html).toContain('mso-text-raise:9px;')
 })
 
-test('accepts a preview of any length', () => {
-    const long = render({ template: Full, props: { name: 'Ada', preview: 'x'.repeat(500) } })
+test('accepts a preview of any length', async () => {
+    const long = await render({ template: Full, props: { name: 'Ada', preview: 'x'.repeat(500) } })
     expect(long).toContain(`<title>${'x'.repeat(200)}</title>`)
     expect(long).not.toContain('x'.repeat(201))
 })
 
-test('renders plain text without the preview, with columns apart', () => {
-    const text = render({ template: Full, props: { name: 'Ada' }, options: { plainText: true } })
+test('renders plain text without the preview, with columns apart', async () => {
+    const text = await render({
+        template: Full,
+        props: { name: 'Ada' },
+        options: { plainText: true },
+    })
     expect(text).toBe('HI ADA\n\nLeft\nRight\n\nRun bun\n\nGo [https://a.test]')
 })
 
@@ -98,4 +103,8 @@ test('checks the props of a template', () => {
     // @ts-expect-error `name` is a string
     const withWrongProps = () => render({ template: Full, props: { name: 1 } })
     expect([withoutProps, withWrongProps]).toHaveLength(2)
+})
+
+test('rejects when a template throws', async () => {
+    await expect(render({ template: Throws })).rejects.toThrow('no template')
 })

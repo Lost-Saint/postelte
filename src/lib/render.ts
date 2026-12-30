@@ -16,12 +16,17 @@ export type RenderInput<Props extends Record<string, unknown>> =
     & { template: Component<Props>; options?: RenderOptions }
     & (Record<never, never> extends Props ? { props?: Props } : { props: Props })
 
-export const render = <Props extends Record<string, unknown>>(
+/**
+ * Renders a template to the HTML or the plain text of an email.
+ *
+ * A template can use `await` when the app turns on `experimental.async` in Svelte's compiler options.
+ */
+export const render = async <Props extends Record<string, unknown>>(
     { template, props, options }: RenderInput<Props>,
-): string => {
+): Promise<string> => {
     // `RenderInput` has already matched the props to the template. Svelte's own overloads
     // cannot follow that through a generic, so the pair is widened here.
-    const { head, body } = renderComponent(template as Component, { props: props ?? {} })
+    const { head, body } = await renderComponent(template as Component, { props: props ?? {} })
 
     if (options?.plainText) {
         return renderAsPlainText(removeHydrationCode(body))
@@ -40,12 +45,14 @@ const addToHead = (markup: string, head: string) => {
 /**
  * Svelte marks server-rendered HTML so that a browser can hydrate it: comments such as
  * `<!--[-->` and `<!---->`, and inline handlers on images. An email is never hydrated.
- * During development it also adds a script that logs invalid nesting.
+ * It also adds scripts, one with the data of `hydratable()`, and one that logs invalid nesting
+ * during development. Scripts of the template itself stay, such as JSON-LD for Gmail.
  * Outlook's `<!--[if mso]>` comments do not match and stay.
  */
 const removeHydrationCode = (markup: string) =>
     markup
         .replace(/<!--(?:\[[!?]?-?\d*|\]|\$?\w*)-->/g, '')
+        .replace(/<script[^>]*>(?:(?!<\/script>)[^])*?window\.__svelte[^]*?<\/script>/g, '')
         .replace(/<script>console\.error\("node_invalid_placement_ssr:.*?<\/script>/g, '')
         .replace(/ on(?:load|error)="this\.__e=event"/g, '')
 

@@ -46,7 +46,7 @@ import sendgrid from '@sendgrid/mail';
 
 sendgrid.setApiKey(process.env.SENDGRID_API_KEY);
 
-const emailHtml = render({
+const emailHtml = await render({
 	component: Hello,
 	props: {
 		name: 'Svelte'

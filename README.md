@@ -71,7 +71,7 @@ const transporter = nodemailer.createTransport({
 	}
 });
 
-const emailHtml = render({
+const emailHtml = await render({
 	template: Hello,
 	props: {
 		name: 'Svelte'

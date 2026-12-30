@@ -46,7 +46,7 @@ import postmark from 'postmark';
 
 const client = new postmark.ServerClient(process.env.POSTMARK_API_KEY);
 
-const emailHtml = render({
+const emailHtml = await render({
 	component: Hello,
 	props: {
 		name: 'Svelte'
