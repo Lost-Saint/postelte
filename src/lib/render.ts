@@ -1,5 +1,4 @@
-import { convert, type HtmlToTextOptions } from 'html-to-text'
-import beautify from 'js-beautify'
+import type { HtmlToTextOptions } from 'html-to-text'
 import type { Component } from 'svelte'
 import { render as renderComponent } from 'svelte/server'
 
@@ -42,13 +41,17 @@ export const render = async <Props extends Record<string, unknown>>(
     return options?.pretty ? indent(document) : document
 }
 
+// `js-beautify` and `html-to-text` are large and most renders need neither, so they load on first use.
+
 /** Keeps the contents of these elements as they are, because added spaces would show. */
-const indent = (markup: string) =>
-    beautify.html(markup, {
+const indent = async (markup: string) => {
+    const { default: beautify } = await import('js-beautify')
+    return beautify.html(markup, {
         unformatted: ['code', 'pre', 'em', 'strong', 'span'],
         indent_inner_html: true,
         indent_size: 2,
     })
+}
 
 /** Puts what the template rendered with `<svelte:head>` in the head of the email, adding one if it has none. */
 const addToHead = (markup: string, head: string) => {
@@ -71,8 +74,9 @@ const removeHydrationCode = (markup: string) =>
         .replace(/<script>console\.error\("node_invalid_placement_ssr:.*?<\/script>/g, '')
         .replace(/ on(?:load|error)="this\.__e=event"/g, '')
 
-const renderAsPlainText = (markup: string, options?: HtmlToTextOptions) =>
-    convert(markup, {
+const renderAsPlainText = async (markup: string, options?: HtmlToTextOptions) => {
+    const { convert } = await import('html-to-text')
+    return convert(markup, {
         ...options,
         selectors: [
             { selector: 'img', format: 'skip' },
@@ -88,3 +92,4 @@ const renderAsPlainText = (markup: string, options?: HtmlToTextOptions) =>
             ...(options?.selectors ?? []),
         ],
     })
+}
