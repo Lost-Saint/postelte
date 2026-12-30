@@ -1,4 +1,4 @@
-import { convert } from 'html-to-text'
+import { convert, type HtmlToTextOptions } from 'html-to-text'
 import pretty from 'pretty'
 import type { Component } from 'svelte'
 import { render as renderComponent } from 'svelte/server'
@@ -6,10 +6,17 @@ import { render as renderComponent } from 'svelte/server'
 const doctype =
     '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">'
 
-export interface RenderOptions {
-    plainText?: boolean
-    pretty?: boolean
-}
+export type RenderOptions =
+    | {
+        plainText?: false
+        /** Indents the HTML, to read it more easily. */
+        pretty?: boolean
+    }
+    | {
+        plainText: true
+        /** Options of html-to-text, such as `wordwrap`. Its selectors are added to the default ones. */
+        textOptions?: HtmlToTextOptions
+    }
 
 /** `props` may be left out only when the template has no required props. */
 export type RenderInput<Props extends Record<string, unknown>> =
@@ -29,7 +36,7 @@ export const render = async <Props extends Record<string, unknown>>(
     const { head, body } = await renderComponent(template as Component, { props: props ?? {} })
 
     if (options?.plainText) {
-        return renderAsPlainText(removeHydrationCode(body))
+        return renderAsPlainText(removeHydrationCode(body), options.textOptions)
     }
     const document = `${doctype}${addToHead(removeHydrationCode(body), removeHydrationCode(head))}`
     return options?.pretty ? pretty(document) : document
@@ -56,16 +63,20 @@ const removeHydrationCode = (markup: string) =>
         .replace(/<script>console\.error\("node_invalid_placement_ssr:.*?<\/script>/g, '')
         .replace(/ on(?:load|error)="this\.__e=event"/g, '')
 
-const renderAsPlainText = (markup: string) =>
+const renderAsPlainText = (markup: string, options?: HtmlToTextOptions) =>
     convert(markup, {
+        ...options,
         selectors: [
             { selector: 'img', format: 'skip' },
             { selector: '#__svelte-email-preview', format: 'skip' },
+            { selector: '[data-skip-in-text]', format: 'skip' },
+            { selector: '[data-text-format="dataTable"]', format: 'dataTable' },
             // Without this, the text of neighbouring columns runs together on one line.
             ...['td', 'th'].map((selector) => ({
                 selector,
                 format: 'block',
                 options: { leadingLineBreaks: 1, trailingLineBreaks: 1 },
             })),
+            ...(options?.selectors ?? []),
         ],
     })

@@ -15,8 +15,8 @@ test('leaves out everything Svelte adds for hydration, but keeps the Outlook com
 
 test('passes attributes on to the element of every component', async () => {
     const attributes = await render({ template: Attributes })
-    expect(attributes.match(/ class="c"/g)).toHaveLength(15)
-    expect(attributes.match(/ data-test="yes"/g)).toHaveLength(15)
+    expect(attributes.match(/ class="c"/g)).toHaveLength(17)
+    expect(attributes.match(/ data-test="yes"/g)).toHaveLength(17)
     expect(attributes).toMatch(/<img[^>]* width="96" height="30"/)
     expect(attributes).toMatch(/<html[^>]* dir="rtl"/)
     expect(attributes).toMatch(/<td[^>]* align="right"/)
@@ -97,12 +97,27 @@ test('renders plain text without the preview, with columns apart', async () => {
     expect(text).toBe('HI ADA\n\nLeft\nRight\n\nRun bun\n\nGo [https://a.test]')
 })
 
+test('passes options on to the plain text converter', async () => {
+    const text = await render({
+        template: Full,
+        props: { name: 'Ada' },
+        options: {
+            plainText: true,
+            textOptions: { selectors: [{ selector: 'a', options: { ignoreHref: true } }] },
+        },
+    })
+    expect(text).toBe('HI ADA\n\nLeft\nRight\n\nRun bun\n\nGo')
+})
+
 test('checks the props of a template', () => {
     // @ts-expect-error `name` is required
     const withoutProps = () => render({ template: Full })
     // @ts-expect-error `name` is a string
     const withWrongProps = () => render({ template: Full, props: { name: 1 } })
-    expect([withoutProps, withWrongProps]).toHaveLength(2)
+    const options = { textOptions: {} }
+    // @ts-expect-error `textOptions` needs `plainText`
+    const withoutPlainText = () => render({ template: Full, props: { name: '' }, options })
+    expect([withoutProps, withWrongProps, withoutPlainText]).toHaveLength(3)
 })
 
 test('rejects when a template throws', async () => {

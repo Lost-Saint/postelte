@@ -1,5 +1,6 @@
 import Body from './components/Body.svelte'
 import Button from './components/Button.svelte'
+import CodeBlock from './components/CodeBlock.svelte'
 import CodeInline from './components/CodeInline.svelte'
 import Column from './components/Column.svelte'
 import Container from './components/Container.svelte'
@@ -10,6 +11,7 @@ import Hr from './components/Hr.svelte'
 import Html from './components/Html.svelte'
 import Img from './components/Img.svelte'
 import Link from './components/Link.svelte'
+import Markdown from './components/Markdown.svelte'
 import Preview from './components/Preview.svelte'
 import Row from './components/Row.svelte'
 import Section from './components/Section.svelte'
@@ -22,6 +24,7 @@ import { styleToString } from './utils.js'
 export {
     Body,
     Button,
+    CodeBlock,
     CodeInline,
     Column,
     Container,
@@ -32,6 +35,7 @@ export {
     Html,
     Img,
     Link,
+    Markdown,
     Preview,
     render,
     Row,
@@ -39,3 +43,5 @@ export {
     styleToString,
     Text,
 }
+export type { MarkdownElement, MarkdownStyles } from './markdown.js'
+export type { RenderInput, RenderOptions } from './render.js'

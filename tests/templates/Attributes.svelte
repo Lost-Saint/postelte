@@ -18,6 +18,8 @@
                 >1</email.CodeInline></email.Text>
             <email.Img {...attributes} src="s" alt="a" width="96" height={30} />
             <email.Hr {...attributes} />
+            <email.Markdown {...attributes} source="1" />
+            <email.CodeBlock {...attributes} code="1" theme={{ name: 'plain' }} />
             <email.Link {...attributes} href="h" rel="nofollow">1</email.Link>
             <email.Button {...attributes} href="h">1</email.Button>
         </email.Container>

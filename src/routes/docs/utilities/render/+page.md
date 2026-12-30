@@ -108,6 +108,25 @@ Hello, World!
 Visit Svelte [https://svelte.dev]
 ```
 
+### Change the plain text
+
+`textOptions` takes the [options of html-to-text](https://github.com/html-to-text/node-html-to-text/blob/master/packages/html-to-text/README.md#options). Your selectors are added to the ones that Svelte Email uses.
+
+```js title="src/routes/emails/hello/+server.js"
+const text = await render({
+	template: Hello,
+	options: {
+		plainText: true,
+		textOptions: {
+			wordwrap: 60,
+			selectors: [{ selector: 'a', options: { ignoreHref: true } }]
+		}
+	}
+});
+```
+
+To leave an element out of the plain text, give it the attribute `data-skip-in-text`.
+
 ## Load data in a template
 
 A template can load its own data with `await`. Svelte still marks this as experimental, so turn it on first:

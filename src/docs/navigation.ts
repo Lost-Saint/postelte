@@ -50,6 +50,8 @@ export const sections: readonly DocsSection[] = [
             { title: 'Preview', path: '/docs/components/preview' },
             { title: 'Text', path: '/docs/components/text' },
             { title: 'Code Inline', path: '/docs/components/code-inline' },
+            { title: 'Code Block', path: '/docs/components/code-block' },
+            { title: 'Markdown', path: '/docs/components/markdown' },
             { title: 'Font', path: '/docs/components/font' },
         ],
     },

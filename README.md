@@ -112,6 +112,8 @@ A set of standard components to help you build amazing emails without having to 
 - [Section](https://svelte-email.vercel.app/docs/components/section)
 - [Font](https://svelte-email.vercel.app/docs/components/font)
 - [Code Inline](https://svelte-email.vercel.app/docs/components/code-inline)
+- [Code Block](https://svelte-email.vercel.app/docs/components/code-block)
+- [Markdown](https://svelte-email.vercel.app/docs/components/markdown)
 
 # Integrations
 

@@ -35,7 +35,9 @@
     const css = $derived(
         `@font-face{font-family:'${fontFamily}';font-style:${fontStyle};font-weight:${fontWeight};mso-font-alt:'${
             fallbacks[0]
-        }';${source}}*{font-family:'${fontFamily}',${fallbacks.join(',')};}`,
+        }';${source}}*{font-family:'${fontFamily}',${
+            fallbacks.join(',')
+        };}pre,code{font-family:monospace;}pre *,code *{font-family:inherit;}`,
     )
 
     // Svelte would scope the rules of a style element in the markup, and tools would read a literal tag as one.

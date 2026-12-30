@@ -27,6 +27,7 @@
     "THIRD_PARTY_LICENSES.md"
   ],
   "type": "module",
+  "sideEffects": ["**/*.css"],
   "types": "./dist/types/index.d.ts",
   "svelte": "./dist/src/index.js",
   "imports": {
@@ -49,7 +50,6 @@
     "@sveltejs/package": "^4.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@twinkleplop/theme-github": "^0.2.7",
-    "@types/html-to-text": "^9.0.4",
     "@types/node": "^26.6.12",
     "@types/pretty": "^2.0.1",
     "dprint": "0.67.1",
@@ -64,9 +64,12 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@types/html-to-text": "^9.0.4",
     "csstype": "^3.1.1",
     "html-to-text": "^9.0.3",
-    "pretty": "^2.0.0"
+    "marked": "^18.4.5",
+    "pretty": "^2.0.0",
+    "shiki": "^4.8.3"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
