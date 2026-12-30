@@ -75,7 +75,7 @@ test('uses the text of an image without its formatting', async () => {
 test('adds styles to the default ones', async () => {
     const html = await markdown('# a\n\nb', { styles: { h1: { color: 'red' }, p: { margin: 0 } } })
     expect(html).toContain(
-        '<h1 style="font-weight:500;padding-top:20px;font-size:2.5rem;color:red;">',
+        '<h1 style="font-weight:500;padding-top:20px;font-size:40px;color:red;">',
     )
     expect(html).toContain('<p style="margin:0;">b</p>')
 })
@@ -99,7 +99,9 @@ test('highlights code that spans lines, without changing it', async () => {
 
 test('numbers the lines, but not in plain text', async () => {
     const props = { code: 'a\n\nb', theme: githubLight, lineNumbers: true }
-    expect(visible(await code(props))).toBe('1a\n2\n3b')
+    expect(visible(await code(props))).toBe('1 a\n2 \n3 b')
+    const ten = await code({ ...props, code: 'a\n'.repeat(10) })
+    expect(visible(ten)).toMatch(/^ 1 a\n[^]*\n10 a$/)
     expect(await render({ template: CodeBlock, props, options: { plainText: true } })).toBe(
         'a\n\nb',
     )

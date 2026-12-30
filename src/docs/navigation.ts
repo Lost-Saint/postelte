@@ -31,6 +31,7 @@ export const sections: readonly DocsSection[] = [
         links: [
             { title: 'Installation', path: '/docs/getting-started/installation' },
             { title: 'Usage', path: '/docs/getting-started/usage' },
+            { title: 'Preview', path: '/docs/getting-started/preview' },
         ],
     },
     {

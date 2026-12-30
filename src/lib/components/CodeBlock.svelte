@@ -32,11 +32,8 @@
         ...style,
     })
 
-    const numberStyle = $derived({
-        display: 'inline-block',
-        width: `${String(highlighted.lines.length).length + 1}ch`,
-        opacity: 0.5,
-    })
+    // Padded with spaces, because Outlook on Windows ignores the width of a span.
+    const numberWidth = $derived(String(highlighted.lines.length).length)
 </script>
 
 <!-- One line, because every space in a `pre` shows. A line ends with `br`, as some senders drop newlines. -->
@@ -44,4 +41,4 @@
 <pre
     {...rest}
     style={styleToString(preStyle)}
-><code style="font-family:inherit;">{#each highlighted.lines as line, index (line)}{#if index > 0}<br />{/if}{#if lineNumbers}<span data-skip-in-text="true" style={styleToString(numberStyle)}>{index + 1}</span>{/if}{#each line as token (token)}{#if Object.keys(token.style).length > 0}<span style={styleToString(token.style)}>{token.text}</span>{:else}{token.text}{/if}{/each}{/each}</code></pre>
+><code style="font-family:inherit;">{#each highlighted.lines as line, index (line)}{#if index > 0}<br />{/if}{#if lineNumbers}<span data-skip-in-text="true" style="opacity:0.5;">{`${index + 1}`.padStart(numberWidth)} </span>{/if}{#each line as token (token)}{#if Object.keys(token.style).length > 0}<span style={styleToString(token.style)}>{token.text}</span>{:else}{token.text}{/if}{/each}{/each}</code></pre>

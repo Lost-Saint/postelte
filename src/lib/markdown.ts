@@ -45,12 +45,12 @@ export type MarkdownElement = typeof ELEMENTS[number]
 export type MarkdownStyles = Partial<Record<MarkdownElement, StandardProperties>>
 
 export const defaultStyles: MarkdownStyles = {
-    h1: heading('2.5rem'),
-    h2: heading('2rem'),
-    h3: heading('1.75rem'),
-    h4: heading('1.5rem'),
-    h5: heading('1.25rem'),
-    h6: heading('1rem'),
+    h1: heading('40px'),
+    h2: heading('32px'),
+    h3: heading('28px'),
+    h4: heading('24px'),
+    h5: heading('20px'),
+    h6: heading('16px'),
     a: { color: '#007bff', textDecoration: 'underline' },
     code,
     pre: { ...code, padding: '10px', marginBottom: '20px', whiteSpace: 'pre-wrap' },
