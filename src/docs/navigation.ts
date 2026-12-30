@@ -64,6 +64,7 @@ export const sections: readonly DocsSection[] = [
         title: 'Integrations',
         links: [
             { title: 'Overview', path: '/docs/integrations/overview' },
+            { title: 'Send email using Resend', path: '/docs/integrations/resend' },
             { title: 'Send email using Nodemailer', path: '/docs/integrations/nodemailer' },
             { title: 'Send email using SendGrid', path: '/docs/integrations/sendgrid' },
             { title: 'Send email using Postmark', path: '/docs/integrations/postmark' },

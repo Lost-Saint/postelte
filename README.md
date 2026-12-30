@@ -57,36 +57,37 @@ This example uses [Nodemailer](https://nodemailer.com/about/) to send the email.
 `src/routes/emails/hello/+server.js`
 
 ```js
+import { SMTP_USER, SMTP_PASSWORD } from '$app/env/private';
+import { json } from '@sveltejs/kit';
+import nodemailer from 'nodemailer';
 import { render } from 'svelte-email';
 import Hello from '#lib/emails/Hello.svelte';
-import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
 	host: 'smtp.ethereal.email',
 	port: 587,
 	secure: false,
-	auth: {
-		user: 'my_user',
-		pass: 'my_password'
-	}
+	auth: { user: SMTP_USER, pass: SMTP_PASSWORD }
 });
 
-const emailHtml = await render({
-	template: Hello,
-	props: {
-		name: 'Svelte'
-	}
-});
+export async function POST() {
+	const email = { template: Hello, props: { name: 'Svelte' } };
+	const html = await render(email);
+	const text = await render({ ...email, options: { plainText: true } });
 
-const options = {
-	from: 'you@example.com',
-	to: 'user@gmail.com',
-	subject: 'hello world',
-	html: emailHtml
-};
+	const { messageId } = await transporter.sendMail({
+		from: 'you@example.com',
+		to: 'user@gmail.com',
+		subject: 'hello world',
+		html,
+		text
+	});
 
-transporter.sendMail(options);
+	return json({ id: messageId });
+}
 ```
+
+The [Nodemailer page](https://svelte-email.vercel.app/docs/integrations/nodemailer) shows how to set `SMTP_USER` and `SMTP_PASSWORD`.
 
 # Documentation
 
@@ -117,12 +118,13 @@ A set of standard components to help you build amazing emails without having to 
 
 # Integrations
 
-Emails built with React Email can be converted into HTML and sent using any email service provider. Here are some examples:
+Emails built with Svelte Email can be converted into HTML and sent using any email service provider. Here are some examples:
 
-- [Nodemailer](https://github.com/resendlabs/react-email/tree/main/examples/nodemailer)
-- [SendGrid](https://github.com/resendlabs/react-email/tree/main/examples/sendgrid)
-- [Postmark](https://github.com/resendlabs/react-email/tree/main/examples/postmark)
-- [AWS SES](https://github.com/resendlabs/react-email/tree/main/examples/aws-ses)
+- [Resend](https://svelte-email.vercel.app/docs/integrations/resend)
+- [Nodemailer](https://svelte-email.vercel.app/docs/integrations/nodemailer)
+- [SendGrid](https://svelte-email.vercel.app/docs/integrations/sendgrid)
+- [Postmark](https://svelte-email.vercel.app/docs/integrations/postmark)
+- [AWS SES](https://svelte-email.vercel.app/docs/integrations/aws-ses)
 
 ## Author
 

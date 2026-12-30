@@ -10,7 +10,7 @@ In order to use Svelte Email with any email service provider, you’ll need to c
 </script>
 
 <CardGroup cols={2}>
-	<!-- <Card title="Resend" description="Send emails using Resend." href="/docs/integrations/resend" /> -->
+	<Card title="Resend" description="Send emails using Resend." href="/docs/integrations/resend" />
 	<Card title="Nodemailer" description="Send emails using Nodemailer." href="/docs/integrations/nodemailer" />
 	<Card title="SendGrid" description="Send emails using SendGrid." href="/docs/integrations/sendgrid" />
 	<Card title="Postmark" description="Send emails using Postmark." href="/docs/integrations/postmark" />
